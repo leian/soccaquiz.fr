@@ -14,6 +14,9 @@ concurrency:
 jobs:
   preview:
     if: github.repository == 'leian/soccaquiz.fr' && github.ref == 'refs/heads/preview'
+    environment:
+      name: soccaquiz-preview
+      url: https://preview.soccaquiz.fr/
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -49,11 +52,11 @@ jobs:
         shell: bash
         working-directory: ${{ runner.temp }}
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_PREVIEW_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Secret CLOUDFLARE_PREVIEW_API_TOKEN manquant"; exit 1; }
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Secret CLOUDFLARE_PREVIEW_DEPLOY_TOKEN manquant"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Variable CLOUDFLARE_PREVIEW_ACCOUNT_ID manquante"; exit 1; }
           "$RUNNER_TEMP/preview-wrangler/node_modules/.bin/wrangler" pages deploy "$RUNNER_TEMP/preview-public" --project-name=soccaquiz-preview --branch=main --commit-hash="$GITHUB_SHA" --commit-dirty=false
 
