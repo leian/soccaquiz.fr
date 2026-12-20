@@ -4,34 +4,90 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SoccaQuiz — des quiz de révision à partir d'une photo de leçon</title>
-<meta name="description" content="SoccaQuiz : un parent photographie la leçon, une IA en fait un quiz, l'enfant révise sur téléphone, tablette ou ordinateur. Gratuit, non commercial, sans publicité. Les quiz et les résultats restent dans le Google Drive de la famille.">
+<meta name="description" content="Photographiez une leçon, transformez-la en quiz et accompagnez les révisions. SoccaQuiz est gratuit, non commercial et sans publicité.">
 <link rel="icon" href="icone.png">
 <link rel="canonical" href="https://soccaquiz.fr/">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="accueil.css">
+<script src="demo.js" defer></script>
 </head>
-<body><main>
-<h1><img src="logo-120.png" width="64" height="64" alt="Logo SoccaQuiz" style="vertical-align:middle;border-radius:14px"> Socca<span style="color:#b3001b">Quiz</span></h1>
-<p><b>Des quiz de révision créés à partir d'une photo de leçon.</b> Le parent photographie la leçon, une IA (Gemini, Claude, ChatGPT…) en fait un quiz, et l'enfant révise sur téléphone, tablette ou ordinateur.</p>
-<p>SoccaQuiz est gratuit, non commercial et sans publicité. Les quiz et les résultats restent dans le Google Drive de la famille.</p>
-<p class="centre"><a class="btn" href="https://app.soccaquiz.fr/connexion/">Commencer</a><br><span class="petit">Il faut un compte Google (celui du parent). Ça prend une minute, depuis un téléphone, une tablette ou un ordinateur.</span></p>
-
-<div class="carte">
-<h2>Comment ça marche</h2>
-<ol>
-<li><b>Le parent s'inscrit avec son compte Google</b> : il écrit le prénom de l'enfant, choisit sa classe, puis clique sur « Commencer avec Google ». SoccaQuiz demande seulement l'accès <b>aux fichiers qu'il crée lui-même</b> dans le Drive : il ne voit aucun autre fichier, ni les e-mails, ni les contacts. Rien à installer, aucune alerte de Google.</li>
-<li><b>Les quiz et les résultats sont rangés dans le Drive du parent</b>, dans un dossier « SoccaQuiz ».</li>
-<li><b>L'enfant ouvre le lien de son site</b> : aucun compte n'est nécessaire pour jouer, et il n'y voit que ses quiz.</li>
-<li><b>Le parent utilise l'espace parent</b> pour créer des quiz, suivre les résultats et les progrès, ajouter un autre enfant ou inviter l'autre parent. L'espace parent ne s'ouvre que sur les appareils qu'il a choisis.</li>
-</ol>
-<p>Tout le détail : <a href="aide.html">l'aide</a> et les <a href="confidentialite.html">règles de confidentialité</a>.</p>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="wrap top">
+<a class="brand" href="./"><img src="logo-120.png" width="46" height="46" alt="">Socca<span>Quiz</span></a>
+<nav aria-label="Navigation principale"><a href="#fonctionnement">Comment ça marche</a><a href="#publics">Pour qui ?</a><a href="aide.html">Aide</a></nav>
+<a class="btn small" href="https://app.soccaquiz.fr/connexion/">Mon espace</a>
+</header>
+<main id="contenu">
+<section class="hero wrap" aria-labelledby="titre">
+<div class="intro">
+<p class="pill">Gratuit · Sans publicité</p>
+<h1 id="titre">Une photo de leçon.<br><em>Des quiz pour réviser.</em></h1>
+<p class="lead">Photographiez les cours, créez des quiz illustrés et partagez-les. Chacun révise à son rythme, sur téléphone, tablette ou ordinateur.</p>
+<div class="actions"><a class="btn" href="https://app.soccaquiz.fr/connexion/">Commencer avec Google</a><a class="secondary" href="#demo">Essayer un exemple</a></div>
+<p class="note">Un compte Google pour le parent. Aucun compte nécessaire pour l'enfant.</p>
 </div>
-
-<div class="carte" lang="en">
-<h2>In English</h2>
-<p><b>SoccaQuiz</b> is a free, non-commercial study-quiz website, with no advertising. A parent photographs a school lesson, an AI turns it into a quiz, and the child reviews on a phone, tablet or computer. The parent signs in with Google (“Commencer avec Google”); SoccaQuiz only requests the <code>drive.file</code> scope, i.e. access to the files SoccaQuiz itself creates in the parent's Google Drive (a “SoccaQuiz” folder holding the family's quizzes and results). It does not read other Drive files, emails or contacts, and no data is sold or shared. See the <a href="confidentialite.html#en">Privacy Policy</a>.</p>
-<p><a class="btn" href="https://app.soccaquiz.fr/connexion/">Get started</a></p>
+<div class="visual">
+<figure class="phone"><img src="assets/06-lecons-ajoutees.png" alt="Écran parent de recette : ajouter les photos d'une leçon avant de créer le quiz" width="390" height="844"><figcaption>Vous ajoutez les leçons</figcaption></figure>
+<div class="arrow" aria-hidden="true">→</div>
+<article class="demo" id="demo" aria-labelledby="demo-titre">
+<div class="demo-top"><span>Exemple interactif</span><span>Sciences</span></div>
+<h2 id="demo-titre">Quel organe au centre de la fleur reçoit le pollen ?</h2>
+<img class="flower" src="assets/fleur-en-coupe.svg" alt="Coupe d'une fleur : pétales roses sur les côtés, étamines jaunes et organe vert au centre." width="300" height="200">
+<div class="answers" id="answers" role="group" aria-labelledby="demo-titre" hidden>
+<button type="button" data-choice="petale">Le pétale</button>
+<button type="button" data-choice="pistil">Le pistil</button>
+<button type="button" data-choice="etamine">L'étamine</button>
 </div>
-<p><a href="aide.html">Aide</a> · <a href="confidentialite.html">Règles de confidentialité</a> · <a href="https://github.com/leian/UNIVERSALQUIZ">Code source</a> · Contact : soccaquiz@gmail.com</p>
-<p class="petit">Licence PolyForm Noncommercial 1.0.0 : usage commercial interdit. Copyright 2026 leian.</p>
-</main></body>
-</html>
+<p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+<button type="button" id="retry" class="retry" hidden>Rejouer</button>
+<noscript><details><summary>Afficher la réponse</summary><p>Le pistil, dont le stigmate reçoit le pollen.</p></details></noscript>
+<p class="note">Une question d'exemple locale, sans compte ni données.</p>
+</article>
+</div>
+</section>
+<section class="strip" aria-label="Les atouts de SoccaQuiz"><div class="wrap benefits"><span>✓ À partir de vos leçons</span><span>✓ Quiz illustrés et variés</span><span>✓ Résultats dans votre Drive</span></div></section>
+<section class="wrap section" id="fonctionnement">
+<h2>De la leçon à la révision, en trois étapes</h2>
+<div class="steps">
+<article><span class="step-number">1</span><h3>Photographiez</h3><p>Ajoutez les pages du cours depuis votre téléphone ou votre ordinateur.</p></article>
+<article><span class="step-number">2</span><h3>Créez et partagez</h3><p>Gemini, si configuré, ou une IA externe transforme le cours en quiz. Relisez-le, puis envoyez le lien personnel.</p></article>
+<article><span class="step-number">3</span><h3>Révisez et suivez</h3><p>L'enfant joue sur son appareil. Vous retrouvez ses résultats et ses progrès dans l'espace parent.</p></article>
+</div>
+</section>
+<section class="wrap section audience" id="publics">
+<div class="section-title"><h2>Deux espaces qui se complètent</h2><p>Le parent prépare les révisions ; l'apprenant s'entraîne en autonomie.</p></div>
+<div class="audience-grid">
+<article class="audience-card"><div><h3>Pour les parents</h3><ul><li>Créer, relire et partager les quiz</li><li>Suivre l'activité, les résultats et les notions à retravailler</li><li>Gérer les profils de la famille</li></ul></div><img src="assets/14-progres.png" loading="lazy" alt="Écran de suivi parent : activité et résultats de Camille, profil fictif" width="390" height="844"></article>
+<article class="audience-card"><div><h3>Pour les apprenants</h3><ul><li>Retrouver les quiz par matière</li><li>Répondre, manipuler des schémas et revoir les erreurs</li><li>Progresser selon son niveau</li></ul></div><img src="assets/10-11-revisions.png" loading="lazy" alt="Écran apprenant : choix des quiz de Camille, profil fictif" width="390" height="844"></article>
+</div>
+<p class="note">Captures de démonstration ; les quiz et récompenses varient selon le profil et le contenu.</p>
+</section>
+<section class="wrap section levels">
+<h2>De la maternelle aux révisions adultes</h2>
+<div class="level-grid">
+<article><img src="assets/petits.webp" loading="lazy" alt="" width="90" height="90"><h3>Petits</h3><p>PS–GS</p></article>
+<article><img src="assets/lecteurs.webp" loading="lazy" alt="" width="90" height="90"><h3>Lecteurs</h3><p>CP–CE1</p></article>
+<article><img src="assets/explorateurs.webp" loading="lazy" alt="" width="90" height="90"><h3>Explorateurs</h3><p>CE2–CM2</p></article>
+<article><img src="assets/college.webp" loading="lazy" alt="" width="90" height="90"><h3>Collège</h3><p>6e–3e</p></article>
+<article><img src="assets/lycee-gothique.webp" loading="lazy" alt="" width="90" height="90"><h3>Lycée</h3><p>2de–Tle</p></article>
+<article><img src="assets/parent.webp" loading="lazy" alt="" width="90" height="90"><h3>Adultes</h3><p>Révisions adultes</p></article>
+</div>
+</section>
+<section class="wrap section privacy">
+<h2>Vos révisions restent dans votre espace</h2>
+<p>SoccaQuiz utilise le compte Google du parent et stocke les quiz et résultats dans son Drive. L'autorisation Google est limitée aux fichiers de l'application ; SoccaQuiz ne lit ni les autres fichiers, ni les e-mails, ni les contacts.</p>
+<p>Le contenu envoyé à un fournisseur d'IA est soumis à ses propres conditions.</p>
+<a href="confidentialite.html">Consulter les règles de confidentialité</a>
+</section>
+<section class="wrap section faq">
+<h2>Questions fréquentes</h2>
+<details><summary>Faut-il installer une application ?</summary><p>Non. SoccaQuiz est accessible depuis le navigateur d'un téléphone, d'une tablette ou d'un ordinateur.</p></details>
+<details><summary>Comment l'enfant reçoit-il les quiz ?</summary><p>Le parent lui envoie son lien personnel. L'enfant l'ouvre pour retrouver ses quiz sans créer de compte Google.</p></details>
+<details><summary>SoccaQuiz est-il gratuit ?</summary><p>SoccaQuiz est un projet gratuit, non commercial et sans publicité. Un fournisseur d'IA externe peut avoir ses propres conditions ou tarifs.</p></details>
+<details><summary>Le parent peut-il suivre plusieurs enfants ?</summary><p>Oui, depuis son espace parent, il peut créer plusieurs profils et consulter leurs résultats.</p></details>
+</section>
+<section class="closing"><div class="wrap"><h2>Prêt à transformer une leçon en quiz ?</h2><a class="btn" href="https://app.soccaquiz.fr/connexion/">Commencer avec Google</a></div></section>
+<section class="wrap english" lang="en"><h2>In English</h2><p>SoccaQuiz is a free, non-commercial study-quiz website with no advertising. A parent photographs a lesson, an AI turns it into a quiz and the child reviews on any device. The parent signs in with Google; the app only requests the drive.file scope, storing quizzes and results in the parent's Drive. It does not read other files, emails or contacts. <a href="confidentialite.html#en">Privacy Policy</a> · <a href="https://app.soccaquiz.fr/connexion/">Get started</a>.</p></section>
+</main>
+<footer class="wrap"><a href="aide.html">Aide</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="https://github.com/leian/UNIVERSALQUIZ">Code source</a> · <a href="mailto:soccaquiz@gmail.com">Contact</a><p class="note">Licence PolyForm Noncommercial 1.0.0 : usage commercial interdit. Copyright 2026 leian.</p></footer>
+</body></html>
