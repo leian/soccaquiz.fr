@@ -67,11 +67,14 @@ jobs:
                 try {
                   assert.equal(metrics.width,width);
                   assert.ok(metrics.scrollWidth<=width+1 && after.scrollWidth<=width+1,'débordement horizontal');
+                  if (width<=390) assert.ok(metrics.demo.y<720,'démo trop basse sur mobile');
+                  assert.ok(Math.abs(after.hero-metrics.hero.h)<=2,'décalage de l’accueil à la correction');
                   assert.equal(metrics.broken.length,0);
                   assert.equal(metrics.missingAnchors.length,0);
                   assert.ok(metrics.shortestTarget>=44,'cible trop petite');
                   assert.match(wrong,/La bonne réponse est le pistil/);
                   assert.match(good,/Bonne réponse/);
+                  assert.equal(await page.locator('#retry').evaluate(e=>e===document.activeElement),true,'focus sur Rejouer');
                   assert.equal(errors.length,0);
                 } catch(e) { failures.push(width+': '+e.message); }
                 await page.close();

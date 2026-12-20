@@ -5,6 +5,7 @@ const buttons = [...group.querySelectorAll('button')];
 const feedback = document.getElementById('feedback');
 const retry = document.getElementById('retry');
 group.hidden = false;
+feedback.textContent = 'Choisissez une réponse.';
 function answer(button) {
   const correct = button.dataset.choice === 'pistil';
   for (const b of buttons) {
@@ -21,7 +22,7 @@ function answer(button) {
 for (const b of buttons) b.addEventListener('click', () => answer(b));
 retry.addEventListener('click', () => {
   for (const b of buttons) { b.disabled = false; b.classList.remove('correct', 'wrong'); }
-  feedback.textContent = '';
+  feedback.textContent = 'Choisissez une réponse.';
   retry.hidden = true;
   buttons[0].focus();
 });
