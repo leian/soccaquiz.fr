@@ -1,0 +1,78 @@
+name: Publier la prévisualisation SoccaQuiz
+
+on:
+  push:
+    branches: [preview]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: soccaquiz-preview-only
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.repository == 'leian/soccaquiz.fr' && github.ref == 'refs/heads/preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer uniquement le commit à publier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Préparer et contrôler les fichiers publics
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/preview-public/assets"
+          for file in index.html aide.html confidentialite.html accueil.css style.css demo.js _headers icone.png icone-96.png logo-120.png assets/06-lecons-ajoutees.png assets/10-11-revisions.png assets/14-progres.png assets/college.webp assets/explorateurs.webp assets/fleur-en-coupe.svg assets/lecteurs.webp assets/lycee-gothique.webp assets/parent.webp assets/petits.webp; do
+            test -f "$file" && test ! -L "$file"
+            cp -- "$file" "$RUNNER_TEMP/preview-public/$file"
+          done
+          test ! -L assets
+          grep -Fq 'noindex, nofollow' "$RUNNER_TEMP/preview-public/index.html"
+          grep -Fq 'Prévisualisation SoccaQuiz — version de test' "$RUNNER_TEMP/preview-public/index.html"
+          grep -Fq 'X-Robots-Tag: noindex, nofollow' "$RUNNER_TEMP/preview-public/_headers"
+          node --check "$RUNNER_TEMP/preview-public/demo.js"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/preview-public/version-preview.txt"
+          test "$(find "$RUNNER_TEMP/preview-public" -type f | wc -l)" -eq 21
+
+      - name: Installer Wrangler sans jeton
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/preview-wrangler" --no-audit --no-fund --save-exact wrangler@4.50.0
+
+      - name: Déployer exclusivement sur le projet de test
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_PREVIEW_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Secret CLOUDFLARE_PREVIEW_API_TOKEN manquant"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Variable CLOUDFLARE_PREVIEW_ACCOUNT_ID manquante"; exit 1; }
+          "$RUNNER_TEMP/preview-wrangler/node_modules/.bin/wrangler" pages deploy "$RUNNER_TEMP/preview-public" --project-name=soccaquiz-preview --branch=main --commit-hash="$GITHUB_SHA" --commit-dirty=false
+
+      - name: Vérifier la version publiée et la non-indexation
+        shell: bash
+        run: |
+          set -euo pipefail
+          for base in https://soccaquiz-preview.pages.dev https://preview.soccaquiz.fr; do
+            ok=0
+            for attempt in {1..12}; do
+              if actual=$(curl -fsS --max-time 10 "$base/version-preview.txt?sha=$GITHUB_SHA") && [ "$actual" = "$GITHUB_SHA" ]; then
+                ok=1
+                break
+              fi
+              sleep 5
+            done
+            test "$ok" = 1
+            curl -fsS --max-time 15 -D "$RUNNER_TEMP/preview-headers.txt" "$base/?sha=$GITHUB_SHA" -o "$RUNNER_TEMP/preview-index.html"
+            grep -iEq '^x-robots-tag:[[:space:]]*noindex, nofollow' "$RUNNER_TEMP/preview-headers.txt"
+            grep -Fq 'Prévisualisation SoccaQuiz — version de test' "$RUNNER_TEMP/preview-index.html"
+          done
+          printf 'Prévisualisation publiée et vérifiée : %s\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
