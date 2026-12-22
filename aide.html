@@ -221,16 +221,24 @@ form input:focus,form textarea:focus{outline:3px solid #d4a017;outline-offset:1p
     fetch('https://leian.github.io/UNIVERSALQUIZ/soccaquiz.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
       .then(function (cfg) {
-        var url = cfg && typeof cfg.propositions === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.propositions) ? cfg.propositions : '';
+        var url = cfg && typeof cfg.propositions === 'string' && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|soccaquiz-reception\.soccaquiz\.workers\.dev\/)$/.test(cfg.propositions) ? cfg.propositions : '';
         if (!url) { bouton.disabled = false; return parMail(message); }
         var corps = { type: 'aide', email: email, message: message, origine: origine, piege: document.getElementById('aide-site').value };
-        return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corps) })
+        var cloudflare = url === 'https://soccaquiz-reception.soccaquiz.workers.dev/';
+        return fetch(url, { method: 'POST', mode: cloudflare ? 'cors' : 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corps) })
+          .then(function (r) {
+            if (!cloudflare) return;
+            if (!r.ok) throw new Error('Envoi non confirmé.');
+            return r.json().then(function (d) {
+              if (!d || d.ok !== true) throw new Error(d && d.erreur ? d.erreur : 'Envoi non confirmé.');
+            });
+          })
           .then(function () {
             // une seule demande : le formulaire disparaît, seule la confirmation reste
             [].forEach.call(form.querySelectorAll('label, textarea, input, .piege, p.petit, button'), function (x) { x.hidden = true; x.style.display = 'none'; });
-            dire('ok', '✅ Envoyé. SoccaQuiz te répondra par mail à ' + email + '.');
+            dire('ok', cloudflare ? '✅ Demande reçue. SoccaQuiz vous répondra par mail à ' + email + '.' : 'Demande transmise. Si vous ne recevez pas de réponse, écrivez à soccaquiz@gmail.com.');
           })
-          .catch(function () { bouton.disabled = false; dire('ko', "L'envoi n'a pas marché. Réessaie, ou écris à soccaquiz@gmail.com."); });
+          .catch(function () { bouton.disabled = false; dire('ko', "Envoi non confirmé. Réessayez, ou écrivez à soccaquiz@gmail.com."); });
       });
   });
 })();
