@@ -29,19 +29,32 @@
 <div class="hero-note"><img src="assets/lecteurs.webp" alt="" width="44" height="44"><p class="note">Un compte Google pour le parent. Aucun compte nécessaire pour l’enfant.</p></div>
 </div>
 <div class="visual">
-<article class="demo" id="demo" aria-labelledby="demo-titre">
-<div class="demo-top"><span>Exemple interactif</span><span>Sciences</span></div>
-<h2 id="demo-titre">Quel organe au centre de la fleur reçoit le pollen ?</h2>
-<img class="flower" src="assets/fleur-en-coupe.svg" alt="Coupe d'une fleur : pétales roses sur les côtés, étamines jaunes et organe vert au centre." width="300" height="200">
-<div class="answers" id="answers" role="group" aria-labelledby="demo-titre" hidden>
-<button type="button" data-choice="petale">Le pétale</button>
-<button type="button" data-choice="pistil">Le pistil</button>
-<button type="button" data-choice="etamine">L'étamine</button>
+<article class="demo" id="demo" aria-label="Quiz d’exemple : la cellule animale">
+<div class="demo-top"><span id="demo-step">Exemple interactif</span><span>Sciences · La cellule</span></div>
+<div class="demo-stage" id="demo-stage">
+<div class="demo-play" id="demo-play">
+<div class="demo-bar" aria-hidden="true"><span id="demo-bar"></span></div>
+<h2 id="demo-titre" tabindex="-1">Touchez le noyau de la cellule.</h2>
+<svg class="cell" id="cell" viewBox="0 0 300 200" role="group" aria-label="Schéma d’une cellule animale" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#f6f1e7"/>
+<g data-zone="membrane" aria-label="Contour de la cellule"><ellipse cx="150" cy="100" rx="125" ry="88" fill="#e8a0a8" stroke="#a03a4a" stroke-width="5"/></g>
+<g data-zone="cytoplasme" aria-label="Intérieur rose clair"><ellipse cx="150" cy="100" rx="114" ry="77" fill="#fbe3dc"/></g>
+<g data-zone="noyau" aria-label="Grande zone ronde violette"><circle cx="140" cy="95" r="34" fill="#9aa7e0" stroke="#4a5aa8" stroke-width="3"/><circle cx="140" cy="95" r="10" fill="#4a5aa8" stroke="none"/></g>
+<g data-zone="mitochondrie" aria-label="Petites formes ovales orange"><ellipse cx="215" cy="130" rx="24" ry="12" fill="#f0a45a" stroke="#b5651d" stroke-width="3" transform="rotate(-25 215 130)"/><ellipse cx="80" cy="140" rx="20" ry="10" fill="#f0a45a" stroke="#b5651d" stroke-width="3" transform="rotate(20 80 140)"/><ellipse cx="200" cy="60" rx="18" ry="9" fill="#f0a45a" stroke="#b5651d" stroke-width="3" transform="rotate(10 200 60)"/></g>
+</svg>
+<div class="answers" id="answers" role="group" aria-labelledby="demo-titre" hidden></div>
+<div class="demo-result" id="demo-result" hidden><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+<button type="button" id="next" class="btn demo-next" hidden>Question suivante</button></div>
+<noscript><details><summary>Afficher la réponse</summary><p>Le noyau est la grande zone ronde violette.</p></details></noscript>
 </div>
-<div class="demo-result"><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-<button type="button" id="retry" class="retry" hidden>Rejouer</button></div>
-<noscript><details><summary>Afficher la réponse</summary><p>Le pistil, dont le stigmate reçoit le pollen.</p></details></noscript>
-<p class="note">Une question d'exemple locale, sans compte ni données.</p>
+<div class="demo-final" id="demo-final" hidden>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<div class="final-head"><img id="mascot-bravo" src="assets/college-bravo.webp" alt="" width="104" height="104" hidden><img id="mascot-courage" src="assets/college-encouragement.webp" alt="" width="104" height="104" hidden>
+<div><h2 id="final-title" tabindex="-1"></h2><p id="final-text"></p></div></div>
+<ol class="review" id="review"></ol>
+<div class="final-actions"><button type="button" id="replay" class="btn"></button><button type="button" id="restart" class="retry">Tout recommencer</button></div>
+</div>
+</div>
+<p class="note">Un quiz d’exemple, sans compte ni données enregistrées.</p>
 </article>
 </div>
 </section>

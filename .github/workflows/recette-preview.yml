@@ -53,28 +53,57 @@ jobs:
                     hero:box('.hero'), demo:box('#demo'), cta:box('.actions'),
                     parentScreen:box('.phone img'), navVisible:getComputedStyle(document.querySelector('.top nav')).display!=='none',
                     broken:[...document.images].filter(img=>!img.naturalWidth).map(img=>img.getAttribute('src')),
-                    shortestTarget:Math.min(...[...document.querySelectorAll('.btn,.secondary,.answers button')].map(e=>e.getBoundingClientRect().height)),
+                    shortestTarget:Math.min(...[...document.querySelectorAll('.btn,.secondary')].map(e=>e.getBoundingClientRect().height).filter(h=>h>0)),
                     missingAnchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)
                   };
                 });
-                await page.locator('#answers button').nth(0).click();
+                // Essai : trois questions, bilan avec questions à rejouer, reprise des erreurs, réussite.
+                const heroH = () => page.evaluate(() => document.querySelector('.hero').getBoundingClientRect().height);
+                const heights = [await heroH()];
+                let demoTarget = Infinity;
+                const step = async action => {
+                  await action();
+                  heights.push(await heroH());
+                  demoTarget = Math.min(demoTarget, await page.evaluate(() => Math.min(...[...document.querySelectorAll('#demo button')].map(e => e.getBoundingClientRect().height).filter(h => h > 0))));
+                };
+                const zone = z => page.locator(`[data-zone=${z}]`).first();
+                const choice = c => page.locator(`#answers [data-choice=${c}]`);
+                const next = () => page.locator('#next').click();
+                await step(() => zone('mitochondrie').locator('ellipse').first().click());
                 const wrong = await page.locator('#feedback').textContent();
-                await page.locator('#retry').click();
-                await page.locator('#answers button').nth(1).click();
+                const focusNext = await page.locator('#next').evaluate(e => e === document.activeElement);
+                await step(next);
+                await step(() => choice('energie').click());
                 const good = await page.locator('#feedback').textContent();
-                const after = await page.evaluate(() => ({hero:Math.round(document.querySelector('.hero').getBoundingClientRect().height),scrollWidth:document.documentElement.scrollWidth}));
+                await step(next);
+                await step(() => choice('faux').click());
+                await step(next);
+                const review = { todo: await page.locator('#review .todo').count(), done: await page.locator('#review .done').count(), replay: await page.locator('#replay').textContent(), courage: await page.locator('#mascot-courage').isVisible(), confetti: await page.locator('#confetti i').count() };
+                await step(() => page.locator('#replay').click());
+                const step1 = await page.locator('#demo-step').textContent();
+                await zone('noyau').focus();
+                await step(() => page.keyboard.press('Enter'));
+                await step(next);
+                await step(() => choice('vrai').click());
+                await step(next);
+                const win = { todo: await page.locator('#review .todo').count(), bravo: await page.locator('#mascot-bravo').isVisible(), confetti: await page.locator('#confetti i').count(), title: await page.locator('#final-title').textContent() };
+                const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+                const after = { heights, scrollWidth, review, step1, win };
                 console.log(JSON.stringify({requested:width,...metrics,after,wrong,good,errors}));
                 try {
                   assert.equal(metrics.width,width);
                   assert.ok(metrics.scrollWidth<=width+1 && after.scrollWidth<=width+1,'débordement horizontal');
                   if (width<=390) assert.ok(metrics.demo.y<720,'démo trop basse sur mobile');
-                  assert.ok(Math.abs(after.hero-metrics.hero.h)<=2,'décalage de l’accueil à la correction');
+                  assert.ok(Math.max(...heights)-Math.min(...heights)<=2,'décalage de l’accueil à la correction');
                   assert.equal(metrics.broken.length,0);
                   assert.equal(metrics.missingAnchors.length,0);
-                  assert.ok(metrics.shortestTarget>=44,'cible trop petite');
-                  assert.match(wrong,/La bonne réponse est le pistil/);
+                  assert.ok(Math.min(metrics.shortestTarget,demoTarget)>=44,'cible trop petite');
+                  assert.match(wrong,/le noyau est la grande zone ronde/);
                   assert.match(good,/Bonne réponse/);
-                  assert.equal(await page.locator('#retry').evaluate(e=>e===document.activeElement),true,'focus sur Rejouer');
+                  assert.equal(focusNext,true,'focus sur Question suivante');
+                  assert.deepEqual(review,{todo:2,done:1,replay:'Rejouer les 2 questions ratées',courage:true,confetti:0});
+                  assert.equal(step1,'Question 1 / 2');
+                  assert.equal(win.todo,0); assert.ok(win.bravo && win.confetti>0 && /Bravo/.test(win.title),'réussite animée');
                   assert.equal(errors.length,0);
                 } catch(e) { failures.push(width+': '+e.message); }
                 await page.close();
