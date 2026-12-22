@@ -118,8 +118,10 @@ function fixerHauteur() {
   serie = QUESTIONS.map((_, i) => i);
   for (position = 0; position < QUESTIONS.length; position++) {
     afficherQuestion();
-    $('feedback').textContent = QUESTIONS[position].ko;
-    max = Math.max(max, scene.offsetHeight);
+    for (const message of [QUESTIONS[position].ok, QUESTIONS[position].ko]) {
+      $('feedback').textContent = message;
+      max = Math.max(max, scene.offsetHeight);
+    }
   }
   reussies.clear();
   afficherBilan();
