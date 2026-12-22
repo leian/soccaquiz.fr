@@ -38,7 +38,7 @@ function afficherQuestion() {
   for (const z of zones) {
     z.classList.remove('correct', 'wrong');
     if (q.zone) { z.setAttribute('role', 'button'); z.setAttribute('tabindex', '0'); }
-    else { z.removeAttribute('role'); z.removeAttribute('tabindex'); }
+    else { z.setAttribute('role', 'img'); z.removeAttribute('tabindex'); }
   }
   $('answers').hidden = !!q.zone;
   $('answers').replaceChildren(...(q.choix || []).map(([cle, texte]) => {
@@ -58,13 +58,14 @@ function afficherQuestion() {
 function repondre(cle) {
   if (repondu) return;
   repondu = true;
+  $('mascot-bravo').loading = $('mascot-courage').loading = 'eager'; // chargées dès la première réponse
   const numero = serie[position], q = QUESTIONS[numero], juste = cle === q.bonne;
   if (juste) reussies.add(numero);
   for (const el of q.zone ? zones : $('answers').children) {
     const valeur = q.zone ? el.dataset.zone : el.dataset.choice;
     if (valeur === q.bonne) el.classList.add('correct');
     else if (valeur === cle) el.classList.add('wrong');
-    if (q.zone) { el.removeAttribute('role'); el.removeAttribute('tabindex'); }
+    if (q.zone) { el.setAttribute('role', 'img'); el.removeAttribute('tabindex'); }
     else el.disabled = true;
   }
   $('demo-bar').style.width = `${(position + 1) / serie.length * 100}%`;
@@ -147,9 +148,9 @@ function fixerHauteur() {
 }
 
 for (const z of zones) {
-  z.addEventListener('click', () => { if (z.hasAttribute('role')) repondre(z.dataset.zone); });
+  z.addEventListener('click', () => { if (z.hasAttribute('tabindex')) repondre(z.dataset.zone); });
   z.addEventListener('keydown', e => {
-    if ((e.key === 'Enter' || e.key === ' ') && z.hasAttribute('role')) { e.preventDefault(); repondre(z.dataset.zone); }
+    if ((e.key === 'Enter' || e.key === ' ') && z.hasAttribute('tabindex')) { e.preventDefault(); repondre(z.dataset.zone); }
   });
 }
 $('next').addEventListener('click', () => {
