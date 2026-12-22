@@ -14,9 +14,17 @@ const QUESTIONS = [
     ok: 'Bonne réponse ! La membrane délimite la cellule et contrôle les échanges.',
     ko: 'C’est vrai : la membrane délimite la cellule et contrôle les échanges.' },
 ];
+// Titres du bilan selon le nombre de réussites : encourageants, mais fidèles au score.
+const TITRES = [
+  ['On reprend ensemble ?', 'Pas encore, on réessaie !', 'On apprend en rejouant !'],
+  ['C’est un début !', 'Une de trouvée, on continue !', 'Premier pas réussi !', 'Ça commence à venir !',
+    'Vous tenez une réponse !', 'Encore un petit effort !', 'On s’entraîne encore ?', 'On retente les autres ?'],
+  ['Plus qu’une à revoir !', 'Vous y êtes presque !', 'Encore une et c’est gagné !'],
+  ['Bravo, tout est réussi !'],
+];
 const zones = [...$('cell').querySelectorAll('[data-zone]')];
 const reussies = new Set();
-let serie = [], position = 0, repondu = false;
+let serie = [], position = 0, repondu = false, dernierTitre = '';
 
 function afficherQuestion() {
   const q = QUESTIONS[serie[position]];
@@ -69,7 +77,8 @@ function afficherBilan() {
   $('demo-play').hidden = true;
   $('demo-final').hidden = false;
   $('demo-step').textContent = 'Quiz terminé';
-  $('final-title').textContent = parfait ? 'Bravo, tout est réussi !' : reussies.size ? 'Bien joué, continuez !' : 'Courage, on recommence !';
+  const titres = TITRES[reussies.size].filter(t => t !== dernierTitre || parfait); // jamais deux fois de suite le même
+  $('final-title').textContent = dernierTitre = titres[Math.floor(Math.random() * titres.length)];
   $('final-text').textContent = `${reussies.size} / ${total} — ` + (parfait ? 'vous connaissez la cellule.' : rates > 1 ? `${rates} questions à rejouer.` : 'une question à rejouer.');
   $('mascot-bravo').hidden = !parfait;
   $('mascot-courage').hidden = parfait;
@@ -125,7 +134,11 @@ function fixerHauteur() {
   }
   reussies.clear();
   afficherBilan();
-  max = Math.max(max, scene.offsetHeight);
+  for (const titre of TITRES.flat()) {
+    $('final-title').textContent = titre;
+    max = Math.max(max, scene.offsetHeight);
+  }
+  dernierTitre = '';
   dejaVues.forEach(i => reussies.add(i));
   ({ serie, position } = etat);
   afficherQuestion();
