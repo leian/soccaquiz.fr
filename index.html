@@ -15,33 +15,44 @@
 <header class="wrap top">
 <a class="brand" href="./"><img src="logo-120.png" width="46" height="46" alt="">Socca<span>Quiz</span></a>
 <nav aria-label="Navigation principale"><a href="#fonctionnement">Comment ça marche</a><a href="#publics">Pour qui ?</a><a href="aide.html">Aide</a></nav>
-<a class="btn small" href="https://app.soccaquiz.fr/connexion/">Mon espace</a>
+<a class="btn small" href="https://app.soccaquiz.fr/">Mon espace</a>
 </header>
 <main id="contenu">
 <section class="hero wrap" aria-labelledby="titre">
 <div class="intro">
 <p class="pill">Gratuit · Sans publicité</p>
 <h1 id="titre">Une photo de leçon.<br><em>Des quiz pour réviser.</em></h1>
-<p class="lead">Photographiez les cours, créez des quiz illustrés et partagez-les. Chacun révise à son rythme, sur téléphone, tablette ou ordinateur.</p>
-<div class="actions"><a class="btn" href="https://app.soccaquiz.fr/connexion/">Commencer avec Google</a><a class="secondary" href="#demo">Essayer un exemple</a></div>
-<p class="note">Un compte Google pour le parent. Aucun compte nécessaire pour l'enfant.</p>
+<p class="lead">Photographiez vos leçons, créez des quiz illustrés et partagez-les. Chacun révise à son rythme.</p>
+<div class="actions"><a class="btn" href="https://app.soccaquiz.fr/connexion/?reconnecter=1">Créer un quiz avec Google</a><a class="secondary" href="#demo">Essayer un quiz</a></div>
+<div class="hero-note"><img src="assets/lecteurs.webp" alt="" width="44" height="44"><p class="note">Un compte Google pour le parent. Aucun compte nécessaire pour l’enfant.</p></div>
 </div>
 <div class="visual">
-<figure class="phone"><img src="assets/06-lecons-ajoutees.png" alt="Écran parent de recette : ajouter les photos d'une leçon avant de créer le quiz" width="390" height="844"><figcaption>Vous ajoutez les leçons</figcaption></figure>
-<div class="arrow" aria-hidden="true">→</div>
-<article class="demo" id="demo" aria-labelledby="demo-titre">
-<div class="demo-top"><span>Exemple interactif</span><span>Sciences</span></div>
-<h2 id="demo-titre">Quel organe au centre de la fleur reçoit le pollen ?</h2>
-<img class="flower" src="assets/fleur-en-coupe.svg" alt="Coupe d'une fleur : pétales roses sur les côtés, étamines jaunes et organe vert au centre." width="300" height="200">
-<div class="answers" id="answers" role="group" aria-labelledby="demo-titre" hidden>
-<button type="button" data-choice="petale">Le pétale</button>
-<button type="button" data-choice="pistil">Le pistil</button>
-<button type="button" data-choice="etamine">L'étamine</button>
+<article class="demo" id="demo" aria-label="Quiz d’exemple : la cellule animale">
+<div class="demo-top"><span id="demo-step">Exemple interactif</span><span>Sciences · La cellule</span></div>
+<div class="demo-stage" id="demo-stage">
+<div class="demo-play" id="demo-play">
+<div class="demo-bar" aria-hidden="true"><span id="demo-bar"></span></div>
+<h2 id="demo-titre" tabindex="-1">Touche le noyau de la cellule.</h2>
+<svg class="cell" id="cell" viewBox="0 0 300 200" role="group" aria-label="Schéma d’une cellule animale" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#f6f1e7"/>
+<g data-zone="membrane" aria-label="Contour de la cellule"><ellipse cx="150" cy="100" rx="125" ry="88" fill="#e8a0a8" stroke="#a03a4a" stroke-width="5"/></g>
+<g data-zone="cytoplasme" aria-label="Intérieur rose clair"><ellipse cx="150" cy="100" rx="114" ry="77" fill="#fbe3dc"/></g>
+<g data-zone="noyau" aria-label="Grande zone ronde violette"><circle cx="140" cy="95" r="34" fill="#9aa7e0" stroke="#4a5aa8" stroke-width="3"/><circle cx="140" cy="95" r="10" fill="#4a5aa8" stroke="none"/></g>
+<g data-zone="mitochondrie" aria-label="Petites formes ovales orange"><ellipse cx="215" cy="130" rx="24" ry="12" fill="#f0a45a" stroke="#b5651d" stroke-width="3" transform="rotate(-25 215 130)"/><ellipse cx="80" cy="140" rx="20" ry="10" fill="#f0a45a" stroke="#b5651d" stroke-width="3" transform="rotate(20 80 140)"/><ellipse cx="200" cy="60" rx="18" ry="9" fill="#f0a45a" stroke="#b5651d" stroke-width="3" transform="rotate(10 200 60)"/></g>
+</svg>
+<div class="answers" id="answers" role="group" aria-labelledby="demo-titre" hidden></div>
+<div class="demo-result" id="demo-result" hidden><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+<button type="button" id="next" class="btn demo-next" hidden>Question suivante</button></div>
+<noscript><details><summary>Afficher la réponse</summary><p>Le noyau est la grande zone ronde violette.</p></details></noscript>
 </div>
-<p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-<button type="button" id="retry" class="retry" hidden>Rejouer</button>
-<noscript><details><summary>Afficher la réponse</summary><p>Le pistil, dont le stigmate reçoit le pollen.</p></details></noscript>
-<p class="note">Une question d'exemple locale, sans compte ni données.</p>
+<div class="demo-final" id="demo-final" hidden>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<div class="final-head"><img id="mascot-bravo" loading="lazy" class="bravo" src="assets/college-bravo-anim.webp" alt="" width="104" height="114" hidden><img id="mascot-courage" loading="lazy" class="courage" src="assets/college-encouragement-anim.webp" alt="" width="104" height="104" hidden>
+<div><h2 id="final-title" tabindex="-1"></h2><p id="final-text"></p></div></div>
+<ol class="review" id="review"></ol>
+<div class="final-actions"><button type="button" id="replay" class="btn"></button><button type="button" id="restart" class="retry">Tout recommencer</button></div>
+</div>
+</div>
+<p class="note">Un quiz d’exemple tel qu’un collégien le voit, sans compte ni données enregistrées.</p>
 </article>
 </div>
 </section>
@@ -49,16 +60,16 @@
 <section class="wrap section" id="fonctionnement">
 <h2>De la leçon à la révision, en trois étapes</h2>
 <div class="steps">
-<article><span class="step-number">1</span><h3>Photographiez</h3><p>Ajoutez les pages du cours depuis votre téléphone ou votre ordinateur.</p></article>
-<article><span class="step-number">2</span><h3>Créez et partagez</h3><p>Gemini, si configuré, ou une IA externe transforme le cours en quiz. Relisez-le, puis envoyez le lien personnel.</p></article>
-<article><span class="step-number">3</span><h3>Révisez et suivez</h3><p>L'enfant joue sur son appareil. Vous retrouvez ses résultats et ses progrès dans l'espace parent.</p></article>
+<article><div class="step-heading"><span class="step-number" aria-hidden="true">1</span><h3>Photographiez</h3></div><p>Ajoutez les pages du cours depuis votre téléphone ou votre ordinateur.</p><figure class="phone"><a class="capture-link" href="assets/06-lecons-ajoutees.png" target="_blank" rel="noopener"><span class="capture-frame"><img src="assets/06-lecons-ajoutees.png" loading="lazy" alt="Écran parent de recette : ajouter des photos d’une leçon" width="390" height="844"></span><span class="capture-caption">Agrandir la capture ↗</span></a></figure></article>
+<article><div class="step-heading"><span class="step-number" aria-hidden="true">2</span><h3>Créez et partagez</h3></div><p>Gemini, si configuré, ou une IA externe transforme le cours en quiz. Relisez-le, puis envoyez le lien personnel.</p><figure class="phone"><a class="capture-link" href="assets/09-partage.png" target="_blank" rel="noopener"><span class="capture-frame"><img src="assets/09-partage.png" loading="lazy" alt="Quiz prêt : envoyer le lien à l’enfant, essayer le quiz ou le relire" width="390" height="844"></span><span class="capture-caption">Agrandir la capture ↗</span></a></figure></article>
+<article><div class="step-heading"><span class="step-number" aria-hidden="true">3</span><h3>Révisez et suivez</h3></div><p>L'enfant joue sur son appareil. Vous retrouvez ses résultats et ses progrès dans l'espace parent.</p><figure class="phone"><a class="capture-link" href="assets/15-schema-zone.png" target="_blank" rel="noopener"><span class="capture-frame"><img src="assets/15-schema-zone.png" loading="lazy" alt="Question apprenant : toucher le noyau d’une cellule sur le schéma" width="412" height="839"></span><span class="capture-caption">Agrandir la capture ↗</span></a></figure></article>
 </div>
 </section>
 <section class="wrap section audience" id="publics">
 <div class="section-title"><h2>Deux espaces qui se complètent</h2><p>Le parent prépare les révisions ; l'apprenant s'entraîne en autonomie.</p></div>
 <div class="audience-grid">
-<article class="audience-card"><div><h3>Pour les parents</h3><ul><li>Créer, relire et partager les quiz</li><li>Suivre l'activité, les résultats et les notions à retravailler</li><li>Gérer les profils de la famille</li></ul></div><img src="assets/14-progres.png" loading="lazy" alt="Écran de suivi parent : activité et résultats de Camille, profil fictif" width="390" height="844"></article>
-<article class="audience-card"><div><h3>Pour les apprenants</h3><ul><li>Retrouver les quiz par matière</li><li>Répondre, manipuler des schémas et revoir les erreurs</li><li>Progresser selon son niveau</li></ul></div><img src="assets/10-11-revisions.png" loading="lazy" alt="Écran apprenant : choix des quiz de Camille, profil fictif" width="390" height="844"></article>
+<article class="audience-card"><div><h3>Pour les parents</h3><ul><li>Créer, relire et partager les quiz</li><li>Suivre l'activité, les résultats et les notions à retravailler</li><li>Gérer les profils de la famille</li></ul></div><a class="capture-link audience-capture" href="assets/14-progres.png" target="_blank" rel="noopener"><span class="capture-frame"><img src="assets/14-progres.png" loading="lazy" alt="Écran de suivi parent : activité et résultats de Camille, profil fictif" width="390" height="844"></span><span class="capture-caption">Agrandir ↗</span></a></article>
+<article class="audience-card"><div><h3>Pour les apprenants</h3><ul><li>Retrouver les quiz par matière</li><li>Répondre, manipuler des schémas et revoir les erreurs</li><li>Progresser selon son niveau</li></ul></div><a class="capture-link audience-capture" href="assets/10-11-revisions.png" target="_blank" rel="noopener"><span class="capture-frame"><img src="assets/10-11-revisions.png" loading="lazy" alt="Écran apprenant : choix des quiz de Camille, profil fictif" width="390" height="844"></span><span class="capture-caption">Agrandir ↗</span></a></article>
 </div>
 <p class="note">Captures de démonstration ; les quiz et récompenses varient selon le profil et le contenu.</p>
 </section>
@@ -86,8 +97,8 @@
 <details><summary>SoccaQuiz est-il gratuit ?</summary><p>SoccaQuiz est un projet gratuit, non commercial et sans publicité. Un fournisseur d'IA externe peut avoir ses propres conditions ou tarifs.</p></details>
 <details><summary>Le parent peut-il suivre plusieurs enfants ?</summary><p>Oui, depuis son espace parent, il peut créer plusieurs profils et consulter leurs résultats.</p></details>
 </section>
-<section class="closing"><div class="wrap"><h2>Prêt à transformer une leçon en quiz ?</h2><a class="btn" href="https://app.soccaquiz.fr/connexion/">Commencer avec Google</a></div></section>
-<section class="wrap english" lang="en"><h2>In English</h2><p>SoccaQuiz is a free, non-commercial study-quiz website with no advertising. A parent photographs a lesson, an AI turns it into a quiz and the child reviews on any device. The parent signs in with Google; the app only requests the drive.file scope, storing quizzes and results in the parent's Drive. It does not read other files, emails or contacts. <a href="confidentialite.html#en">Privacy Policy</a> · <a href="https://app.soccaquiz.fr/connexion/">Get started</a>.</p></section>
+<section class="closing"><div class="wrap"><h2>Prêt à transformer une leçon en quiz ?</h2><a class="btn" href="https://app.soccaquiz.fr/connexion/?reconnecter=1">Créer un quiz avec Google</a></div></section>
+<section class="wrap english" lang="en"><h2>In English</h2><p>SoccaQuiz is a free, non-commercial study-quiz website with no advertising. A parent photographs a lesson, an AI turns it into a quiz and the child reviews on any device. The parent signs in with Google; the app only requests the drive.file scope, storing quizzes and results in the parent's Drive. It does not read other files, emails or contacts. <a href="confidentialite.html#en">Privacy Policy</a> · <a href="https://app.soccaquiz.fr/connexion/?reconnecter=1">Get started</a>.</p></section>
 </main>
 <footer class="wrap"><a href="aide.html">Aide</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="https://github.com/leian/UNIVERSALQUIZ">Code source</a> · <a href="mailto:soccaquiz@gmail.com">Contact</a><p class="note">Licence PolyForm Noncommercial 1.0.0 : usage commercial interdit. Copyright 2026 leian.</p></footer>
 </body></html>
