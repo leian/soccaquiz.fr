@@ -2,7 +2,7 @@
 // Quiz de présentation uniquement. Aucun moteur, réseau ou stockage.
 const $ = id => document.getElementById(id);
 const QUESTIONS = [
-  { texte: 'Touchez le noyau de la cellule.', zone: true, bonne: 'noyau',
+  { texte: 'Touche le noyau de la cellule.', zone: true, bonne: 'noyau',
     ok: 'Bonne réponse ! Le noyau est la grande zone ronde.',
     ko: 'Pas tout à fait : le noyau est la grande zone ronde, entourée en vert.' },
   { texte: 'Que fournissent les mitochondries, en orange, à la cellule ?', bonne: 'energie',
@@ -14,12 +14,13 @@ const QUESTIONS = [
     ok: 'Bonne réponse ! La membrane délimite la cellule et contrôle les échanges.',
     ko: 'C’est vrai : la membrane délimite la cellule et contrôle les échanges.' },
 ];
+// Registre (AGENTS.md d'UNIVERSALQUIZ) : l'essai s'adresse à un élève, donc tutoiement ; la page autour vouvoie le parent.
 // Titres du bilan selon le nombre de réussites : encourageants, mais fidèles au score.
 const TITRES = [
   ['On reprend ensemble ?', 'Pas encore, on réessaie !', 'On apprend en rejouant !'],
   ['C’est un début !', 'Une de trouvée, on continue !', 'Premier pas réussi !', 'Ça commence à venir !',
-    'Vous tenez une réponse !', 'Encore un petit effort !', 'On s’entraîne encore ?', 'On retente les autres ?'],
-  ['Plus qu’une à revoir !', 'Vous y êtes presque !', 'Encore une et c’est gagné !'],
+    'Tu tiens une réponse !', 'Encore un petit effort !', 'On s’entraîne encore ?', 'On retente les autres ?'],
+  ['Plus qu’une à revoir !', 'Tu y es presque !', 'Encore une et c’est gagné !'],
   ['Bravo, tout est réussi !'],
 ];
 const zones = [...$('cell').querySelectorAll('[data-zone]')];
@@ -49,7 +50,7 @@ function afficherQuestion() {
     return b;
   }));
   $('demo-result').hidden = false;
-  $('feedback').textContent = q.zone ? 'Touchez la bonne zone sur le schéma.' : 'Choisissez une réponse.';
+  $('feedback').textContent = q.zone ? 'Touche la bonne zone sur le schéma.' : 'Choisis une réponse.';
   $('next').hidden = true;
   $('next').textContent = position + 1 < serie.length ? 'Question suivante' : 'Voir mon résultat';
 }
@@ -79,7 +80,7 @@ function afficherBilan() {
   $('demo-step').textContent = 'Quiz terminé';
   const titres = TITRES[reussies.size].filter(t => t !== dernierTitre || parfait); // jamais deux fois de suite le même
   $('final-title').textContent = dernierTitre = titres[Math.floor(Math.random() * titres.length)];
-  $('final-text').textContent = `${reussies.size} / ${total} — ` + (parfait ? 'vous connaissez la cellule.' : rates > 1 ? `${rates} questions à rejouer.` : 'une question à rejouer.');
+  $('final-text').textContent = `${reussies.size} / ${total} — ` + (parfait ? 'tu connais la cellule.' : rates > 1 ? `${rates} questions à rejouer.` : 'une question à rejouer.');
   $('mascot-bravo').hidden = !parfait;
   $('mascot-courage').hidden = parfait;
   $('review').replaceChildren(...QUESTIONS.map((q, i) => {
