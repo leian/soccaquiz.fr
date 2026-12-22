@@ -221,10 +221,10 @@ form input:focus,form textarea:focus{outline:3px solid #d4a017;outline-offset:1p
     fetch('https://leian.github.io/UNIVERSALQUIZ/soccaquiz.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
       .then(function (cfg) {
-        var url = cfg && typeof cfg.propositions === 'string' && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|reception\.soccaquiz\.fr\/)$/.test(cfg.propositions) ? cfg.propositions : '';
+        var url = cfg && typeof cfg.propositions === 'string' && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|soccaquiz-reception\.soccaquiz\.workers\.dev\/)$/.test(cfg.propositions) ? cfg.propositions : '';
         if (!url) { bouton.disabled = false; return parMail(message); }
         var corps = { type: 'aide', email: email, message: message, origine: origine, piege: document.getElementById('aide-site').value };
-        var cloudflare = url === 'https://reception.soccaquiz.fr/';
+        var cloudflare = url === 'https://soccaquiz-reception.soccaquiz.workers.dev/';
         return fetch(url, { method: 'POST', mode: cloudflare ? 'cors' : 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corps) })
           .then(function (r) {
             if (!cloudflare) return;
