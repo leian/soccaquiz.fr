@@ -4,203 +4,206 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aide — SoccaQuiz</title>
-<meta name="description" content="Aide de SoccaQuiz : installer SoccaQuiz avec son compte Google en une minute, créer un quiz à partir d'une photo de leçon, partager, mettre à jour, supprimer, problèmes fréquents, et poser une question.">
+<meta name="description" content="Aide de SoccaQuiz : démarrer, créer un quiz à partir d'une leçon, suivre les progrès, gérer la famille, résoudre un problème ou poser une question.">
 <link rel="icon" href="icone.png">
 <link rel="canonical" href="https://soccaquiz.fr/aide.html">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="accueil.css">
 <style>
-.sommaire{columns:2 220px;padding-left:1.2em;margin:8px 0}
-.sommaire li{margin:2px 0}
-details{margin:6px 0}details summary{cursor:pointer;font-weight:700}
-ol li,ul li{margin:4px 0}
-form label{display:block;font-weight:700;margin:12px 0 4px}
-form input,form textarea{width:100%;box-sizing:border-box;font:inherit;border:2px solid #eadfce;border-radius:12px;padding:10px 12px;background:#fff;color:inherit}
-form textarea{min-height:150px}
-form input:focus,form textarea:focus{outline:3px solid #d4a017;outline-offset:1px}
-.btn{display:inline-block;font:600 1rem system-ui,sans-serif;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;background:#c8102e;color:#fff;margin-top:12px}
-.btn:disabled{opacity:.6}
-.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.ok{border-left:5px solid #15803d;background:#ecfdf3;border-radius:10px;padding:10px 14px}
-.ko{border-left:5px solid #b91c1c;background:#fef2f2;border-radius:10px;padding:10px 14px}
-.ouvrir{display:inline-block;margin-left:4px;padding:1px 10px;border-radius:999px;background:#fdecee;color:#a9010d;font-weight:600;font-size:.9em;text-decoration:none;white-space:nowrap}
+.aide{max-width:880px;margin:auto;padding:22px 16px 40px}
+.aide h1{font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:-.03em;margin:0 0 4px}
+.aide h2{font-size:clamp(1.35rem,4vw,1.75rem);margin-bottom:.6rem}
+.aide h3{font-size:1.05rem;margin-bottom:.4rem;letter-spacing:-.01em}
+.aide section{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px;margin-top:18px;scroll-margin-top:12px}
+.aide details{scroll-margin-top:12px}
+.aide li+li{margin-top:.5rem}
+.top nav a[aria-current]{color:var(--red)}
+.tete{display:flex;align-items:center;gap:14px}.tete img{width:76px;height:76px;object-fit:contain;flex:none}.tete p{margin:0;color:var(--muted)}
+.tuiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.tuiles a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:92px;padding:10px 6px;text-align:center;font-weight:700;line-height:1.2;color:var(--ink);text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:16px}
+.tuiles a:hover{border-color:var(--red);background:#fff5e3}.tuiles span{font-size:1.7rem;line-height:1.2}
+.etapes{list-style:none;padding:0;margin:14px 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.etapes>li{margin:0!important;background:var(--cream);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+.etapes p{margin:0 0 8px}
+.num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-bottom:8px}
+.bt{display:inline-block;padding:3px 12px;border-radius:999px;border:1.5px solid #d9cbb8;background:#fff;color:var(--ink);font-weight:650;font-size:.9em;line-height:1.45;text-decoration:none}
+.bt.plein{background:#c8102e;border-color:#c8102e;color:#fff}a.bt{padding:9px 16px}
+.ouvrir{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border-radius:999px;background:#fdecee;color:#a9010d;font-weight:650;font-size:.88em;text-decoration:none;white-space:nowrap}
 .ouvrir:hover{background:#fbd5da}
+.action{text-align:center}.action .ouvrir{background:var(--red);color:#fff;font-size:1rem;min-height:46px;padding:8px 22px}
+.barre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1.5px solid var(--line);border-radius:16px;padding:8px 2px;background:#f8fafc}
+.barre a{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);text-decoration:none;padding:6px 2px;border-radius:10px;line-height:1.2}
+.barre a:hover b{text-decoration:underline}
+.barre svg{box-sizing:content-box;width:24px;height:24px;padding:8px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.barre .plus svg{background:#c8102e;stroke:#fff;border-radius:50%}
+.barre b{font-size:.86rem}.barre small{color:var(--muted);font-size:.78rem}
+.capture{display:block;margin-top:auto;text-align:center;font-size:.85rem;font-weight:650;color:var(--red);text-decoration:none}
+.capture img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);border-radius:12px}
+.capture span{display:block;padding:8px 0 0}
+.methodes{display:grid;gap:8px}.methodes p{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0;font-size:.93rem}.methodes b{display:block}
+.duo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:center;margin-bottom:14px}.duo .capture{margin:0}
+.fort{font-size:1.2rem;font-weight:800}
+.coches{list-style:none;padding:0;margin:0}.coches li{padding-left:1.7em;position:relative}.coches li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.paliers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.paliers li{margin:0!important;background:var(--cream);border-radius:12px;padding:10px;text-align:center;line-height:1.25}.paliers span{display:block;font-size:1.6rem}.paliers b,.paliers small{display:block}.paliers small{color:var(--muted)}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.puces span{background:var(--cream);border-radius:999px;padding:6px 14px}
+.fiches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fiches>div{background:var(--cream);border-radius:14px;padding:14px}.fiches p{margin:0 0 8px}
+.aide details{border:1.5px solid var(--line);border-radius:12px;margin-top:8px;padding:0 14px}
+.aide summary{font-weight:700;cursor:pointer;min-height:46px;padding:11px 0}
+.aide details ol,.aide details ul{margin:0 0 12px;padding-left:1.3rem}.aide details p{margin:0 0 12px}
+.aide table{width:100%;border-collapse:collapse;margin:0 0 12px}.aide th,.aide td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.aide th{color:var(--muted);font-size:.88rem}.aide td:last-child{font-weight:650}
+form label{display:block;font-weight:700;margin:12px 0 4px}
+form input,form textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:inherit}
+form textarea{min-height:120px}
+form input:focus,form textarea:focus{outline:3px solid #155db0;outline-offset:1px}
+form .btn{cursor:pointer;font-weight:750}.btn:disabled{opacity:.6}.petit{font-size:.88rem;color:var(--muted);margin:8px 0 12px}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok,.ko{border-radius:10px;padding:10px 14px}.ok{border-left:5px solid #15803d;background:#ecfdf3}.ko{border-left:5px solid #b91c1c;background:#fef2f2}
+@media(max-width:640px){.aide section{padding:16px}.etapes{grid-template-columns:1fr}.etapes>li{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}.etapes>li>*{grid-column:2}.etapes>li>.num{grid-column:1;grid-row:1}.etapes>li>h3{align-self:center;margin:0 0 6px}.etapes .capture{max-width:230px}.capture img{aspect-ratio:1/1}.duo{grid-template-columns:1fr;gap:12px}.duo .capture{width:230px;margin:auto}.fiches{grid-template-columns:1fr}.barre b{font-size:.7rem;letter-spacing:-.02em}.barre small{display:none}}
 </style>
 </head>
-<body><main>
-<h1><img src="logo-120.png" width="56" height="56" alt="" style="vertical-align:middle;border-radius:14px"> Aide de Socca<span style="color:#b3001b">Quiz</span></h1>
-<p>SoccaQuiz transforme la photo d'une leçon de ton enfant en un petit jeu de questions pour réviser. Les quiz et les résultats sont gardés dans ton propre Google Drive, dans un dossier « SoccaQuiz » : c'est gratuit, SoccaQuiz ne touche à aucun autre fichier, et personne d'autre que toi n'y a accès. Cette page explique chaque étape simplement. Si tu restes bloqué, <a href="#demande">pose ta question en bas de la page</a> : SoccaQuiz te répond par mail.</p>
-<p class="petit">Les boutons <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages" target="_blank" rel="noopener">Ouvrir ↗</a> t'amènent directement au bon endroit de ton espace parent, sur le téléphone ou l'ordinateur où tu l'utilises déjà.</p>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="wrap top">
+<a class="brand" href="./"><img src="logo-120.png" width="46" height="46" alt="">Socca<span>Quiz</span></a>
+<nav aria-label="Navigation principale"><a href="./">Accueil</a><a href="aide.html" aria-current="page">Aide</a><a href="#demande">Poser une question</a></nav>
+<a class="btn small" href="https://app.soccaquiz.fr/">Mon espace</a>
+</header>
+<main id="contenu" class="aide">
+<div class="tete"><img src="assets/parent.webp" width="96" height="96" alt=""><div><h1>Comment pouvons-nous vous aider ?</h1><p>Choisissez un sujet.</p></div></div>
+<nav class="tuiles" aria-label="Sujets de l’aide">
+<a href="#installer"><span aria-hidden="true">🚀</span>Démarrer</a>
+<a href="#creer"><span aria-hidden="true">📷</span>Créer un quiz</a>
+<a href="#enfant"><span aria-hidden="true">🎒</span>Le site de l’enfant</a>
+<a href="#resultats"><span aria-hidden="true">📈</span>Suivre les progrès</a>
+<a href="#plusieurs"><span aria-hidden="true">👨‍👩‍👧</span>Famille et appareils</a>
+<a href="#problemes"><span aria-hidden="true">🛟</span>Un problème ?</a>
+</nav>
 
-<ul class="sommaire">
-<li><a href="#installer">Installer SoccaQuiz</a></li>
-<li><a href="#enfant">Le site de ton enfant</a></li>
-<li><a href="#creer">Créer un quiz à partir d'une leçon</a></li>
-<li><a href="#resultats">Suivre les progrès</a></li>
-<li><a href="#plusieurs">Plusieurs enfants, deux parents, appareils</a></li>
-<li><a href="#maj">Mettre à jour</a></li>
-<li><a href="#supprimer">Remettre à zéro, supprimer, désinstaller</a></li>
-<li><a href="#problemes">Problèmes fréquents</a></li>
-<li><a href="#demande">Poser une question</a></li>
-</ul>
-
-<div class="carte" id="installer">
-<h2>Installer SoccaQuiz</h2>
-<p>Tu as besoin d'un compte Google, c'est-à-dire d'une adresse Gmail. Ton enfant, lui, n'a besoin d'aucun compte. L'installation prend une minute, depuis un téléphone ou un ordinateur, et se fait une seule fois.</p>
-<ol>
-<li><b>Ouvre <a href="https://app.soccaquiz.fr/connexion/">app.soccaquiz.fr/connexion</a></b> (c'est aussi le lien du mail d'invitation), puis appuie sur <b>« Continuer avec Google »</b>.</li>
-<li id="autoriser"><b>Choisis ton compte Google.</b> Google demande si SoccaQuiz peut voir et gérer <b>les seuls fichiers qu'il crée</b> dans ton Drive : appuie sur <b>« Continuer »</b>. Il n'y a rien à cocher, aucun programme à ouvrir, aucun réglage à changer.</li>
-<li><b>Crée le premier profil :</b> ton espace parent s'ouvre. Écris le prénom de ton enfant, choisis sa classe, puis appuie sur <b>« Créer mon premier profil »</b>.</li>
-<li><b>C'est prêt :</b> c'est dans ton espace parent que tu crées les quiz et que tu vois les résultats. Il s'ouvre ensuite sans redemander ton compte, sur cet appareil : ajoute-le à l'écran d'accueil de ton téléphone pour le retrouver (SoccaQuiz te le propose).</li>
+<section id="installer">
+<h2>🚀 Démarrer</h2>
+<p>Une minute suffit, une seule fois. Il vous faut un compte Google ; votre enfant n’a besoin d’aucun compte.</p>
+<ol class="etapes">
+<li><span class="num" aria-hidden="true">1</span><h3>Connectez-vous</h3><p><a class="bt plein" href="https://app.soccaquiz.fr/connexion/" target="_blank" rel="noopener">Continuer avec Google</a></p></li>
+<li id="autoriser"><span class="num" aria-hidden="true">2</span><h3>Autorisez</h3><p>Choisissez votre compte, puis acceptez. SoccaQuiz ne voit que les fichiers qu’il crée.</p></li>
+<li><span class="num" aria-hidden="true">3</span><h3>Créez un profil</h3><p>Un prénom, une classe, puis <span class="bt plein">Créer mon premier profil</span></p></li>
 </ol>
-<p class="petit">SoccaQuiz ne garde ni tes quiz, ni les résultats de ton enfant : tout est dans ton Drive. Pour en savoir plus, lis les <a href="confidentialite.html">règles de confidentialité</a>.</p>
+<h3>Votre espace parent en un coup d’œil</h3>
+<div class="barre">
+<a href="https://app.soccaquiz.fr/parent/#resultats" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></svg><b>Résultats</b><small>scores et progrès</small></a>
+<a href="https://app.soccaquiz.fr/parent/#quiz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><b>Quiz</b><small>tester, modifier</small></a>
+<a class="plus" href="https://app.soccaquiz.fr/parent/#ajouter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Créer</b><small>un nouveau quiz</small></a>
+<a href="https://app.soccaquiz.fr/parent/#bibliotheque" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><b>Bibliothèque</b><small>quiz déjà prêts</small></a>
+<a href="https://app.soccaquiz.fr/parent/#reglages" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><b>Réglages</b><small>profils, liens</small></a>
 </div>
+</section>
 
-<div class="carte" id="enfant">
-<h2>Le site de ton enfant</h2>
-<p><b>Voir le site de ton enfant.</b> En haut de l'espace parent, le bouton avec sa mascotte (<b>« Son site »</b> sur téléphone, <b>« Site de &lt;prénom&gt; »</b> sur ordinateur) ouvre son site, tel qu'il le voit. Le bouton retour du téléphone te ramène à l'espace parent.</p>
-<p><b>Envoie-lui son lien.</b> Dans ton espace parent, appuie sur <b>« Envoyer le lien à &lt;prénom&gt; »</b> : un message prêt à envoyer s'ouvre. Le site s'ouvre sans mot de passe pour toute personne qui a ce lien : ne le donne qu'à ton enfant. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/partager" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p><b>Mets-le sur l'écran d'accueil de sa tablette ou de son téléphone.</b> Ouvre le lien sur son appareil, puis, dans le menu du navigateur (les trois points ou le bouton de partage), choisis « Ajouter à l'écran d'accueil » ou « Installer l'application ». Une icône SoccaQuiz apparaît, comme une application. <b>Plusieurs enfants sur la même tablette ?</b> Une seule icône suffit : ouvre le lien de chacun une fois sur cet appareil ; ensuite, en appuyant sur l'icône, SoccaQuiz demande « Qui révise ? ». Cette question n'apparaît qu'à l'ouverture par l'icône : le bouton « Tester » de ton espace parent ouvre directement le quiz de l'enfant affiché.</p>
-<p><b>Le site s'adapte à son âge.</b> Les couleurs, la mascotte et le nombre de questions changent selon la classe, de la maternelle au lycée. La classe passe toute seule à la suivante chaque 1er septembre. Dans ton espace parent, onglet <b>Réglages</b>, tu peux changer la classe et le nombre de questions (carte <b>« Classe et questions »</b>) <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/classe" target="_blank" rel="noopener">Ouvrir ↗</a>, ainsi que l'allure de la mascotte, au féminin ou au masculin (carte <b>« Mascotte »</b>) : l'image à côté montre tout de suite la mascotte que verra ton enfant. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/mascotte" target="_blank" rel="noopener">Ouvrir ↗</a> La mascotte grandit avec ton enfant : toute ronde chez les petits, plus élancée au collège et au lycée. Aux grandes périodes de l'année (Noël, hiver, Pâques, printemps, été, rentrée, Halloween, automne), elle porte un accessoire de saison (bonnet de Noël, chapeau de paille, chapeau de sorcière…) avec un objet posé à côté d'elle, dans toutes les classes ; la carte « Décorations de saison » permet de les couper.</p>
-<p id="niveau"><b>Le niveau est proposé tout seul, ton enfant peut le changer.</b> Sur l'accueil d'un quiz, sous <b>« Ton niveau »</b> : <b>« 🌱 Facile »</b> (plus d'aide), <b>« 🌿 Moyen »</b> (comme d'habitude) ou <b>« 🌳 Costaud »</b> (moins d'aide). Un niveau est déjà choisi d'après son âge et ses résultats sur ce quiz (sinon sur les derniers quiz de la même matière) : il monte quand les parties sont réussies et descend quand elles sont difficiles. En maternelle, on commence en Facile, ensuite en Moyen. S'il en choisit un autre, ce choix vaut pour la partie. En Facile, il y a moins de réponses à écrire et moins de choix proposés. En Costaud, il n'y a pas d'indice, il y a plus de réponses à écrire (à partir du CP), parfois il faut chercher dans sa tête avant d'appuyer sur <b>« J’ai une idée, voir les choix »</b>, et un schéma peut être caché avant de répondre.</p>
-<p><b>Les niveaux suivent son âge.</b> En maternelle, il touche l'écran au lieu de taper au clavier chaque fois que la question le permet ; au CP et au CE1, c'est le cas en Facile. En Facile, il a 2 choix jusqu'au CE1, 3 ensuite. Le niveau ne change pas la façon de compter le score. « Refaire mes erreurs » se joue toujours en Moyen. « Mes révisions » et le défi du mois proposent les trois niveaux comme les autres quiz, avec le niveau conseillé déjà choisi (en maternelle, Facile). Certains quiz spéciaux n'ont pas de niveau.</p>
-<p><b>Des exercices variés.</b> Selon le quiz, la classe et le niveau, des exercices à toucher apparaissent : remettre les lettres d'un mot dans l'ordre, régler une horloge, placer un nombre sur une droite graduée, colorier une fraction sur une socca, ranger des dates sur une frise, trier en colonnes.</p>
-<p><b>Une correction plus juste.</b> Une réponse écrite est aussi acceptée avec une petite faute de frappe d'une lettre dans un mot assez long (la bonne orthographe est alors montrée ; jamais en français, dans les textes à trous, dans les langues ni avec un numéro romain : « Louis XIV » reste faux pour « Louis XVI »), une liste de réponses donnée dans un autre ordre quand l'ordre ne compte pas, ou un nombre écrit en toutes lettres. En français et dans les textes à trous, une réponse juste à des accents près (« ecole » pour « école ») est comptée juste, avec le rappel « Attention aux accents » ; elle reste fausse quand l'accent change le mot (a / à, ou / où, la / là). L'article est facultatif : « chat » vaut « un chat ».</p>
-<p><b>Un quiz rejoué ne se répète pas.</b> SoccaQuiz ne pose jamais deux fois vraiment la même question : la partie est alors un peu plus courte. Les questions sont tirées dans un ordre différent à chaque partie, et une question déjà jouée peut revenir sous une autre forme : un texte à trous ou une réponse à écrire devient un choix entre plusieurs réponses (la consigne s'adapte : « Choisis la capitale… » au lieu de « Écris la capitale… »), un choix multiple devient « vrai ou faux », un exercice « Relie » ou « Remets dans l'ordre » devient une question à choix (ce qui va avec un mot, ce qui vient en premier ou juste après), et une question bien réussie revient parfois sans les propositions. Les résultats de la question restent comptés ensemble, quelle que soit sa forme.</p>
-<p><b>Au collège : « Mes postures ».</b> Les bonnes réponses font gagner des postures animées de la mascotte (la première à 10 bonnes réponses, puis une toutes les 25). À chaque bonne réponse, la mascotte en joue une ; sur l'accueil du site de l'enfant, la carte « Mes postures » les montre toutes, et un appui sur une icône la rejoue en grand. Elles sont dessinées pour les allures « Au féminin » et « Au masculin » ; la socca de toujours (allure « Neutre ») arrive bientôt.</p>
-<p><b>Au lycée et pour les révisions d'un adulte : le « Cabinet de curiosités ».</b> Chaque notion maîtrisée ajoute un objet du savoir (sablier, astrolabe, microscope…) à une collection de 24, sur l'accueil du site. Un appui sur un objet montre la notion qui l'a fait gagner.</p>
-<p><b>Questions illustrées.</b> Pas de case à cocher : SoccaQuiz ajoute tout seul des schémas de sa bibliothèque à toucher ou à légender (cellule, volcan, cercle…) d'après les notions de la leçon, quelle que soit la classe (une leçon de 6e révisée en 5e en profite aussi). Il vise environ un quart des questions pour un quiz de 10 questions, et jusqu'à près de la moitié pour un long quiz (40 questions), avec jusqu'à 3 schémas ; à chaque partie, ton enfant retrouve cette part de questions illustrées, jamais deux à la suite sur le même schéma. Ces questions s'ajoutent au nombre demandé. En français, il pose aussi une image au-dessus des questions qui nomment un personnage ou un lieu de conte (l'ogre, la Bête, la sorcière, le château…), sans jamais montrer la réponse. Sans schéma ni image adaptés (une leçon de conjugaison, par exemple), le quiz est créé comme d'habitude, et SoccaQuiz note les notions qui manquent pour dessiner les prochains schémas (sans prénom ni texte du quiz).</p>
-<p><b>Combien de questions par partie ?</b> Par défaut, c'est automatique selon l'âge : 8 en maternelle, 10 au CP et au CE1, 20 ensuite. Tu peux choisir 10, 15, 20 ou 30 dans <b>Réglages</b>, carte <b>« Classe et questions »</b> → <b>« Questions par partie »</b>, pour tous les quiz de cet enfant. Des parties courtes et fréquentes font mieux retenir qu'une longue partie de temps en temps. À chaque partie, les questions sont tirées dans tout le quiz, en reposant plus souvent celles qui ont été ratées ; un quiz qui a moins de questions les pose toutes. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/questions" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p><b>Il revoit ce qu'il a raté.</b> Pendant une partie (6 questions ou plus), une question ratée revient deux questions plus loin, marquée « 🔁 On réessaie », souvent sous une autre forme ; elle ne compte pas dans le score. Le compteur de la partie reste sur le nombre de questions choisi (par exemple « Question 5 / 8 ») : pendant une reprise, il affiche « Reprise (hors score) » avec le même total. Les questions ratées reviennent aussi quelques jours plus tard dans la rubrique « Pour toi » de son site, pour bien les retenir.</p>
-<p><b>Textes à trous sans clavier.</b> En maternelle et en primaire (sauf en Costaud à partir du CE2, et à tout âge en Facile), l'enfant ne tape pas le mot manquant : il appuie sur la bonne étiquette parmi quelques-unes, puis la change d'un appui s'il s'est trompé.</p>
-<p><b>Le jeu des paires.</b> Sur l'accueil d'un quiz qui contient des exercices « Relie », le bouton <b>« 🃏 Jeu des paires »</b> propose un mémory : retourner deux cartes qui vont ensemble (un mot et sa traduction, un terme et sa définition…). C'est un jeu à part : rien n'est enregistré dans les résultats.</p>
-<p><b>Pendant un quiz</b>, appuyer sur le logo SoccaQuiz ou le lien « Espace parent » demande d'abord « Quitter le quiz ? », pour ne pas perdre la partie par erreur.</p>
-</div>
-
-<div class="carte" id="creer">
-<h2>Créer un quiz à partir d'une leçon</h2>
-<p>Ouvre ton espace parent et appuie sur <b>« Créer un quiz »</b> (sur téléphone : le gros bouton <b>+</b> en bas de l'écran). Prends en photo la leçon de ton enfant : une ou plusieurs pages, bien à plat et lisibles. Ensuite, deux façons de faire : <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#ajouter" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p><b>Pas de leçon sous la main ?</b> Une simple photo suffit : une part de socca donne un quiz sur la cuisine niçoise, un chat et un chien un quiz sur les animaux de compagnie. L'IA choisit le thème et pose des questions adaptées à la classe de ton enfant.</p>
-<p>Pour le vocabulaire, les définitions, les calculs, l'heure ou les notes de musique, SoccaQuiz fabrique lui-même une partie des questions (pour les calculs, l'heure et les notes, de nouveaux nombres sont tirés à chaque partie) : le quiz a plus de questions différentes d'une partie à l'autre, pour moins de travail de l'IA. Quand ton enfant choisit une mauvaise réponse, la correction peut aussi lui expliquer pourquoi ce choix-là est faux.</p>
-<details open><summary>Avec Gemini, l'IA gratuite de Google (le plus simple)</summary>
-<p>La première fois seulement, il faut une « clé » Gemini : une sorte de mot de passe qui permet à ton site d'utiliser Gemini, gratuitement. Sur la page « Créer un quiz », appuie sur <b>« 🔑 Obtenir ma clé Gemini »</b> : la page de Google s'ouvre, crée la clé et copie-la. Reviens, puis appuie sur <b>« 📋 Coller ma clé »</b>. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#ajouter/gemini" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p>Ensuite, à chaque nouvelle leçon : appuie sur <b>« 📷 Prendre une photo »</b> (l'appareil photo s'ouvre) ou sur <b>« 🖼️ Photos du téléphone »</b> (photos déjà prises). Plusieurs pages ? Prends-les une par une : elles s'ajoutent (8 au plus ; <b>« Retirer les photos »</b> pour recommencer). Puis appuie sur <b>« Créer le quiz avec Gemini »</b>. Gemini écrit les questions ; SoccaQuiz repère celles qui semblent trop faciles ou mal posées, ainsi que les notions de la leçon qui n'ont pas encore de question, et Gemini les revoit ou ajoute la question qui manque. Le quiz apparaît sur le site de ton enfant en moins d'une minute.</p>
-<p>Pendant la création (de 20 secondes à 1 minute), une carte montre la mascotte qui réfléchit, les étapes (lecture des photos, écriture des questions, vérification, enregistrement) et le temps écoulé. L'écran reste allumé : ne ferme pas la page.</p>
-<p class="petit">La clé gratuite permet de créer une vingtaine de quiz par jour. Elle est gardée chiffrée, et seul ton espace parent s'en sert : ton enfant n'y a jamais accès.</p>
-</details>
-<details><summary>Avec Claude, ChatGPT, Mistral ou Grok</summary>
-<p>Sur la page « Créer un quiz », partie <b>« Ou avec une autre IA »</b>, en trois temps : <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#ajouter/autre-ia" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<ol>
-<li><b>Sur téléphone</b> : appuie sur <b>« 📷 Prendre une photo »</b> ou sur <b>« 🖼️ Photos du téléphone »</b> (les photos s'ajoutent), puis sur <b>« 📤 Envoyer à une IA »</b>. Le téléphone propose ses applis : choisis Claude, ChatGPT, Mistral, Grok ou Gemini (l'appli doit être installée). Quelle que soit l'IA, la demande est écrite sur la 1re image et la case du message reste vide : envoie simplement (si l'IA ne fait rien, appui long dans la case du message, « Coller », puis envoie : la demande est copiée). Ton IA est loin dans la liste du téléphone ? Sur beaucoup d'Android, un appui long sur son icône propose « Épingler » : elle restera en tête ; sur iPhone, « Plus » → « Modifier » permet de l'ajouter aux favoris. Sinon, le téléphone la remonte tout seul après quelques envois.<br><b>Sur ordinateur</b> (ou si l'envoi ne marche pas) : appuie sur <b>Claude</b>, <b>ChatGPT</b>, <b>Mistral</b> ou <b>Grok</b>. La demande est déjà écrite : joins les photos (📎 ou +) et envoie.</li>
-<li><b>Copie sa réponse</b> : l'IA écrit d'abord « ⏳ Je prépare ton quiz… », puis un bloc de texte (le quiz). Attends que « ✅ Quiz prêt ! » apparaisse <b>sous</b> le bloc : avant, l'IA écrit encore. Pas besoin de lire le bloc : appuie sur la petite icône « copier » (deux carrés) en haut à droite du bloc.</li>
-<li><b>Reviens sur SoccaQuiz</b> et appuie sur <b>« Coller et créer le quiz »</b> : un grand bouton t'attend en bas de l'écran, sous le rappel « … prépare ton quiz ». La même carte « Création en cours » s'affiche ensuite le temps de l'enregistrement. Si tu as une clé Gemini, SoccaQuiz fait revoir en quelques secondes les questions qui semblent douteuses. Il fait aussi répondre une autre IA aux QCM et aux vrai/faux sans lui donner la réponse : si elle ne trouve pas la même, la question est revue. Celles qui le restent sont listées sous <b>« ⚠️ questions à vérifier »</b> : joue-les, et si l'une est fausse, signale-la avec le drapeau, puis corrige-la depuis ton espace parent. Une question dont la réponse correspond à une erreur courante connue y est marquée <b>« contredit le référentiel SoccaQuiz »</b>. Si le site indique <b>« dont N vraiment différentes »</b>, c'est que certaines questions reposent une même définition sous une autre forme : ton enfant n'en verra qu'une par partie. La ligne <b>« 📌 Notions peut-être sans question »</b> indique les points de la leçon que le quiz semble avoir oubliés : tu peux redemander un quiz à l'IA en lui disant de les ajouter. Enfin, l'encadré replié <b>« 💡 conseils de relecture (facultatif) »</b> signale, sans rien changer au quiz, les questions dont la formulation peut gêner ton enfant (question floue, accord douteux, mauvais choix trop facile, explication qui n'aide pas…), les plus importantes d'abord. Tu peux l'ignorer : le quiz est jouable tel quel. Sinon, joue la question et, si elle est fausse, signale-la avec le drapeau puis corrige-la depuis ton espace parent. Les petits détails d'écriture sont seulement comptés.</li>
+<section id="creer">
+<h2>📷 Créer un quiz</h2>
+<ol class="etapes images">
+<li><span class="num" aria-hidden="true">1</span><h3>Photographiez la leçon</h3><p>Une photo nette par page, sans nom ni visage.</p><a class="capture" href="assets/06-lecons-ajoutees.png" target="_blank" rel="noopener"><img src="assets/06-lecons-ajoutees.png" loading="lazy" width="390" height="844" alt="Écran « Créer un quiz » : ajouter les photos de la leçon" style="object-position:top"><span>Agrandir ↗</span></a></li>
+<li><span class="num" aria-hidden="true">2</span><h3>Choisissez une méthode</h3><div class="methodes"><p><b>✨ Création automatique</b>Le plus simple : Gemini fait tout.</p><p><b>📱 Mon application IA</b>Claude, ChatGPT… déjà sur votre téléphone.</p><p><b>🌐 Un site internet</b>Claude, ChatGPT, Mistral ou Grok.</p></div></li>
+<li><span class="num" aria-hidden="true">3</span><h3>Envoyez le lien</h3><p>Essayez le quiz, puis envoyez le lien à votre enfant.</p><a class="capture" href="assets/09-partage.png" target="_blank" rel="noopener"><img src="assets/09-partage.png" loading="lazy" width="390" height="844" alt="Écran « Le quiz est prêt » : envoyer le lien, essayer ou relire le quiz" style="object-position:top"><span>Agrandir ↗</span></a></li>
 </ol>
-<p class="petit">Ça ne marche pas ? Ouvre <b>« Ça ne marche pas ? »</b> sous le bouton : tu peux y coller la réponse à la main (appui long, puis « Coller »), puis appuyer sur « Créer le quiz ». Si l'IA te demande les consignes, appuie sur <b>« Copier les consignes »</b> au même endroit, puis colle-les dans l'IA.</p>
-</details>
-<details><summary>Langues et musique : choisir le genre d'exercices</summary>
-<p>Pour une leçon d'anglais, d'une autre langue ou de musique, une liste <b>« Exercices »</b> apparaît : écouter et répondre, dictée, parler, notes à reconnaître… Choisis ce que tu veux faire travailler ; sinon, l'IA choisit seule, comme pour les autres matières.</p>
-</details>
-<details><summary>Schémas : appuyer sur la bonne zone, légender, schéma muet, définitions</summary>
-<p>Pour une leçon avec un schéma (sciences, géographie…), l'IA peut dessiner un schéma simple et poser des questions dessus : <b>appuyer sur la bonne zone</b>, ou <b>légender</b> (faire glisser une étiquette sur l'endroit où elle va, ou bien appuyer sur l'étiquette, puis sur l'endroit). Si un schéma est raté, corrige ou retire la question (voir ci-dessous).</p>
-<p>Avec un schéma de la bibliothèque, SoccaQuiz ajoute aussi tout seul, sans IA, deux exercices quand le schéma a assez de zones : le <b>schéma muet</b> (les pastilles sont numérotées, la plupart des noms sont donnés, il faut retrouver ceux qui sont cachés par un « ? » : un en Facile, deux en Moyen, trois en Costaud, où il faut les écrire) et les <b>définitions à placer</b> (faire glisser chaque définition sur sa pastille).</p>
-</details>
-<details><summary>Sans photo : les quiz déjà prêts</summary>
-<p>Dans ton espace parent, l'onglet <b>Bibliothèque</b> propose des quiz préparés par d'autres familles et relus par SoccaQuiz. Ils sont triés selon la classe de ton enfant. Appuie sur « Ajouter à mon site » sur celui qui t'intéresse. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#bibliotheque" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-</details>
-<details><summary>Une question est fausse ou bizarre ?</summary>
-<p>Dans ton espace parent, onglet <b>Résultats</b>, ouvre la partie concernée. Sous la question, appuie sur <b>« Corriger le quiz »</b> pour la réécrire (voir <a href="#modifier">Modifier ou supprimer une question</a>), ou <b>« Signaler à SoccaQuiz »</b> : une correction te sera proposée. Ton enfant peut aussi signaler une erreur dès qu'il a répondu, avec « Signaler une erreur » sous la question, ou sur le bilan, à la fin du quiz : « Signaler une erreur » sous une question à réviser ou sous « À retenir », et « Signaler une erreur dans ce quiz » en bas du bilan quand le quiz n'a pas de « À retenir » (même s'il n'a fait aucune faute). Quand tu essaies un quiz avec « Tester », c'est <b>« Corriger cette question »</b> qui apparaît après chaque réponse : la question s'ouvre directement dans sa fiche pour la réécrire. Une question signalée n'est plus posée à ton enfant tant que tu n'as pas décidé : corrige-la, ou appuie sur <b>« Pas d'erreur, la reposer »</b>. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#resultats" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-</details>
-<details id="modifier"><summary>Modifier ou supprimer une question</summary>
-<p>Dans ton espace parent, onglet <b>Quiz</b>, appuie sur <b>« Modifier »</b> à côté du quiz. Chaque question s'affiche dans une fiche : la question, la bonne réponse, les mauvaises réponses et l'explication. Change le texte, ou appuie sur <b>« Supprimer cette question »</b>, puis sur <b>« Enregistrer »</b>. Le quiz garde son lien et ses résultats ; ton enfant voit la nouvelle version à sa prochaine partie. Une question réécrite repart de zéro dans le suivi.</p>
-<p>Tu trouves aussi ces fiches juste après la création, avec <b>« Relire et modifier »</b>, et depuis une erreur signalée, avec <b>« Corriger moi-même »</b> : la question concernée s'affiche en premier.</p>
-<p>Sur une question avec un schéma, seuls les textes changent (consigne, étiquettes, explication) : le dessin et la place des zones restent les mêmes. Un exercice fabriqué par SoccaQuiz (des nombres qui changent à chaque partie) peut seulement être supprimé. À l'enregistrement, SoccaQuiz refait les mêmes vérifications qu'à la création.</p>
-<p>Un quiz de la bibliothèque ne se modifie qu'une fois ajouté à ton site : tu modifies alors ta copie, pas celle des autres familles. Si une version corrigée arrive ensuite, « Mettre à jour » te prévient avant de remplacer tes modifications. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#quiz" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-</details>
-<details id="filtre-parental"><summary>Filtre parental : mots inappropriés et sujets sensibles</summary>
-<p>Avant d'enregistrer un quiz, SoccaQuiz relit tout son texte (questions, choix, explications, titre, « À retenir »), sans IA. Si l'IA a écrit une <b>insulte, un mot grossier à caractère sexuel ou une injure raciste</b>, le quiz n'est pas enregistré : le message indique le mot et la question. Corrige ou supprime ces lignes dans la réponse de l'IA, puis recommence.</p>
-<p>Un <b>sujet sensible</b> (drogue, violence, sexualité, gros mot, propos haineux) ou une <b>adresse web</b> n'empêche pas la création, car il peut avoir sa place dans une leçon (prévention, histoire, sciences, lecture). Le quiz est créé, et l'encadré <b>« ⚠️ À relire avant de donner ce quiz »</b> montre les questions concernées. Si ce n'est pas dans la leçon, supprime le quiz et recrée-le. Les mots du corps humain vus en sciences ne sont jamais signalés. Le même contrôle s'applique quand tu corriges un quiz.</p>
-<p>Les quiz déjà enregistrés sont relus aussi : dans ton espace parent, l'onglet <b>Quiz</b> affiche en haut <b>« ⚠️ Filtre parental : … à relire »</b>, et sous le titre du quiz concerné, la question et le sujet repérés. Teste-le avec <b>« Tester »</b>, puis modifie-le ou supprime-le si ce n'est pas dans la leçon. Les quiz proposés pour la bibliothèque passent par le même filtre avant d'être relus par SoccaQuiz.</p>
-</details>
-</div>
+<p class="action"><a class="ouvrir" href="https://app.soccaquiz.fr/parent/#ajouter" target="_blank" rel="noopener">Créer un quiz ↗</a></p>
+<details><summary>Première fois avec Gemini : obtenir une clé gratuite</summary><ol><li>Cliquez sur <span class="bt ">🔑 Obtenir ma clé Gemini</span> : Google s’ouvre.</li><li>Choisissez <b>Create API key</b> (Créer une clé API), puis <b>Copy</b> (Copier).</li><li>Revenez, cliquez sur <span class="bt ">📋 Coller ma clé</span>, puis sur <span class="bt plein">Enregistrer et créer le quiz</span></li></ol><p>C’est à faire une seule fois. Votre enfant n’a jamais accès à cette clé. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#ajouter/gemini" target="_blank" rel="noopener">Ouvrir ↗</a></p></details>
+<details><summary>Avec une autre IA : copier, puis coller</summary><ol><li>Envoyez les photos et les consignes à l’IA. Sur un site internet, joignez vous-même les photos (📎 ou +).</li><li>Attendez « ✅ Quiz prêt ! », puis cliquez sur l’icône <b>Copier</b>, en haut à droite du bloc de texte. Inutile de le lire.</li><li>Revenez sur SoccaQuiz : <span class="bt plein">📥 Coller et créer le quiz</span></li></ol><p><a class="ouvrir" href="https://app.soccaquiz.fr/parent/#ajouter/autre-ia" target="_blank" rel="noopener">Ouvrir ↗</a></p></details>
+<details><summary>Créer un quiz sans photo</summary><p><b>📚 Bibliothèque :</b> des quiz relus, à ajouter en un clic avec <span class="bt plein">Ajouter à mon site</span> <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#bibliotheque" target="_blank" rel="noopener">Ouvrir ↗</a></p><p><b>🧮 Maths sans IA :</b> du CE1 à la 6e, en haut de la page « Créer un quiz ». <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#ajouter" target="_blank" rel="noopener">Ouvrir ↗</a></p></details>
+<details id="modifier"><summary>Corriger ou supprimer une question</summary><p>Onglet <b>Quiz</b> → <span class="bt ">Modifier</span> : changez le texte ou supprimez la question, puis enregistrez. Le lien et les résultats sont conservés. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#quiz" target="_blank" rel="noopener">Ouvrir ↗</a></p><p>Votre enfant peut aussi cliquer sur <span class="bt ">Signaler une erreur</span> : la question n’est plus posée tant que vous n’avez pas décidé. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#resultats" target="_blank" rel="noopener">Ouvrir ↗</a></p></details>
+<details id="filtre-parental"><summary>« À relire » : que faire ?</summary><p>SoccaQuiz vérifie les mots de chaque quiz. Une insulte bloque l’enregistrement. Un sujet sensible (violence, drogue…) est seulement signalé, car il peut faire partie de la leçon : relisez, puis gardez, modifiez ou supprimez.</p></details>
+</section>
 
-<div class="carte" id="resultats">
-<h2>Suivre les progrès</h2>
-<p>Dans ton espace parent, l'onglet <b>Résultats</b> montre chaque quiz joué par ton enfant : la date, le score, le temps passé, les notions déjà acquises et celles à revoir. La liste <b>« Période »</b> (Aujourd'hui, 7 derniers jours, 30 derniers jours, 3 mois, Tout) filtre tous les chiffres de l'onglet, comme les listes Matière et Joueur. Les questions les plus ratées et l'historique n'affichent que les 5 premières lignes : appuie sur <b>« Tout afficher »</b> pour voir la suite, puis <b>« Réduire »</b>. Appuie sur une partie pour voir le détail de ses réponses. Les résultats sont gardés dans un tableau de ton Drive, et toi seul y as accès. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#resultats" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p><b>Acquis ou maîtrisé ?</b> Chaque quiz est rangé en notions (les rubriques de ses questions), qui passent par 4 niveaux d'après les 10 dernières réponses : <b>Découverte</b> (graine, moins de 3 réponses), <b>En progrès</b> (pousse, moins de 7 sur 10), <b>Acquis</b> (arbre, au moins 7 sur 10) et <b>Maîtrisé</b> (arbre doré, au moins 9 sur 10 <b>et</b> réussi sur 2 jours différents). Une notion réussie à 95 % le jour même reste donc « Acquis » : les cartes affichent par exemple « 3/3 acquises · 0 maîtrisée » et le conseil « 🔁 Rejoue un autre jour ». Sur le site de ton enfant, le bouton <b>« ? »</b> à côté de « Tes notions » ou de « Mes récompenses » explique tout cela en mots simples, avec les étoiles (meilleur score), les badges (quiz réussi à 100 %) et la récompense de son âge.</p>
-</div>
-
-<div class="carte" id="plusieurs">
-<h2>Plusieurs enfants, deux parents, appareils</h2>
-<p><b>Tu as un autre enfant ?</b> Pas besoin d'une nouvelle installation. Dans ton espace parent, onglet <b>Réglages</b>, rubrique <b>« Enfants de la famille »</b> : écris son prénom, choisis sa classe, puis appuie sur <b>« Ajouter un enfant »</b>. Chaque enfant a ses propres quiz, ses propres résultats et son propre lien. En haut de l'espace parent, le menu avec le prénom (« ● Lana CM1 ▾ ») permet de passer de l'un à l'autre ; le point montre l'enfant affiché. Un enfant que tu viens d'ajouter y apparaît tout de suite. Partout (ce menu, Réglages, « Ajouter aussi pour… », « Partager », et « Qui révise ? » sur l'appareil des enfants), les enfants sont rangés par classe : le plus petit en haut, le plus grand en bas. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/enfants" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p><b>Le même quiz pour plusieurs enfants ?</b> Au moment de le créer, coche « Ajouter aussi pour… » (voir <a href="#creer">Créer un quiz</a>). Pour un quiz déjà créé : onglet <b>Quiz</b>, appuie sur <b>« Partager »</b> à côté du quiz, coche les enfants, puis appuie sur <b>« Partager »</b>. Le quiz est copié sur leur site : mêmes questions, mais chacun garde ses propres résultats. Un enfant qui a déjà un quiz du même titre est passé. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#quiz" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p><b>Un prénom à corriger ?</b> Onglet <b>Réglages</b>, carte <b>« Renommer &lt;prénom&gt; »</b> (juste sous « Enfants de la famille ») : tape le nouveau prénom, puis appuie sur « Renommer ». Ses quiz, ses résultats et son lien ne bougent pas. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/renommer" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p><b>Tu veux réviser toi-même ?</b> Ajoute-toi de la même façon, avec la classe <b>« Pour moi (révisions d'un adulte) »</b>.</p>
-<p><b>L'autre parent veut suivre aussi ?</b> Onglet <b>Réglages</b>, rubrique <b>« Autre parent et appareils »</b>, appuie sur <b>« Inviter l'autre parent »</b>. Envoie-lui le lien (par mail ou dans un message) : il l'ouvre une fois sur son téléphone, sans compte Google, et voit les mêmes enfants, les mêmes quiz et les mêmes résultats que toi. Le lien ne sert qu'une fois et reste valable 24 heures. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/parents" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p><b>Un nouveau téléphone, ou une tablette en plus ?</b> Le plus simple : ouvre <a href="https://app.soccaquiz.fr/parent/">app.soccaquiz.fr/parent</a> sur l'autre appareil et appuie sur <b>« Me connecter avec Google »</b>, avec le compte qui a installé SoccaQuiz. Ou, depuis un appareil déjà reconnu : <b>« Ouvrir sur un autre de mes appareils »</b>, puis ouvre le lien sur l'autre appareil.</p>
-<p><b>La liste des appareils</b> (même rubrique) montre chaque appareil qui ouvre ton espace parent, avec un nom donné automatiquement (par exemple « Téléphone Android · Chrome »). « Renommer » lui donne un nom plus parlant ; « Retirer » enlève son accès (appareil perdu, vendu…).</p>
-</div>
-
-<div class="carte" id="maj">
-<h2>Mettre à jour</h2>
-<p>Il n'y a rien à faire : SoccaQuiz est toujours à jour. Les nouveautés arrivent toutes seules, pour tous tes enfants, sans changer leurs liens, leurs quiz ni leurs résultats.</p>
-</div>
-
-<div class="carte" id="supprimer">
-<h2>Remettre à zéro, supprimer un enfant, désinstaller</h2>
-<p>Tout se passe dans un seul encadré : dans ton espace parent, choisis l'enfant concerné, ouvre l'onglet <b>Réglages</b> et descends jusqu'à <b>« Remettre à zéro ou supprimer le compte de &lt;prénom&gt; »</b>. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/supprimer" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-<p>Coche selon ce que tu veux faire :</p>
-<ul>
-<li><b>Repartir de zéro (à la rentrée, par exemple)</b> : coche <b>« Ses résultats et sa progression »</b>. Un nouveau tableau vide est créé et l'ancien reste en archive dans ton Drive. Ses quiz et son lien ne changent pas.</li>
-<li><b>Retirer ses quiz</b> : coche <b>« Ses quiz »</b>. Ils partent dans la corbeille de ton Drive (récupérables pendant 30 jours). Son lien ne change pas.</li>
-<li><b>Supprimer le compte de &lt;prénom&gt; en gardant ses fichiers</b> : coche seulement <b>« Supprimer le compte de &lt;prénom&gt; »</b>. Son lien ne marche plus, ses quiz et ses résultats restent dans ton Drive.</li>
-<li><b>Supprimer le compte de &lt;prénom&gt; et ses fichiers</b> : coche les trois cases. Son lien ne marche plus, ses quiz et ses résultats partent à la corbeille.</li>
+<section id="enfant">
+<h2>🎒 Le site de l’enfant</h2>
+<div class="duo">
+<a class="capture" href="assets/10-11-revisions.png" target="_blank" rel="noopener"><img src="assets/10-11-revisions.png" loading="lazy" width="390" height="844" alt="Site de l’enfant : ses quiz classés par matière" style="object-position:top"><span>Agrandir ↗</span></a>
+<div>
+<p class="fort">Un seul lien, tous ses quiz.</p>
+<ul class="coches">
+<li><b>Envoyez-le une fois.</b> Les nouveaux quiz s’y ajoutent tout seuls. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/partager" target="_blank" rel="noopener">Ouvrir ↗</a></li>
+<li><b>Gardez-le privé.</b> Il s’ouvre sans mot de passe.</li>
+<li><b>Tout s’adapte à la classe :</b> couleurs, mascotte et nombre de questions. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/classe" target="_blank" rel="noopener">Ouvrir ↗</a></li>
+<li><b>Les erreurs reviennent</b> plus tard, pour mieux retenir.</li>
 </ul>
-<p>Pour confirmer, tape son prénom, puis appuie sur le bouton (<b>Remettre à zéro</b> ou <b>Supprimer le compte de &lt;prénom&gt;</b>).</p>
-<p>Ses frères et sœurs ne sont jamais touchés. Si tu supprimes le dernier enfant, SoccaQuiz est entièrement désinstallé et n'a plus aucun accès à ton compte Google. Le dossier « SoccaQuiz » ne part à la corbeille que si tu as coché les trois cases.</p>
-<p><b>Retirer l'icône de l'écran d'accueil</b> (aucun site ne peut le faire tout seul) : sur Android, appui long sur l'icône SoccaQuiz, puis « Désinstaller » ou « Supprimer » ; sur iPhone ou iPad, appui long, puis « Supprimer l'app » ou « Retirer de l'écran d'accueil ». Fais-le aussi sur l'appareil de ton enfant.</p>
-<p class="petit">Si tu ne veux plus rien garder du tout (c'est facultatif) : vide la corbeille de ton Drive et supprime ta clé Gemini sur aistudio.google.com/apikey si tu en avais créé une.</p>
 </div>
-
-<div class="carte" id="problemes">
-<h2>Problèmes fréquents</h2>
-<details><summary>L'espace parent demande de me connecter, ou « Colle ici ton lien »</summary>
-<p>Cet appareil n'est pas (ou plus) reconnu : le lien a peut-être été ouvert dans l'application qui l'a reçu (messagerie, mail…), qui ne garde rien une fois fermée, ou l'appareil a été retiré de la liste. Appuie sur <b>« Me connecter avec Google »</b> et choisis le compte qui a installé SoccaQuiz. L'autre parent, lui, demande un nouveau lien d'invitation. Ouvre-le dans <b>Chrome</b> (ou Safari sur iPhone), puis ajoute la page à l'écran d'accueil.</p>
-</details>
-<details><summary>Google n'affiche pas le bon compte</summary>
-<p>Quand plusieurs comptes Google sont ouverts sur le même appareil (par exemple un compte personnel et un compte de travail), choisis bien celui qui a installé SoccaQuiz sur l'écran de Google. Sinon, SoccaQuiz croit que tu es une nouvelle famille et te propose de tout installer.</p>
-</details>
-<details><summary>Un bandeau avec une croix et l'adresse app.soccaquiz.fr s'affiche en haut</summary>
-<p>Ton téléphone l'affiche quand l'icône de l'écran d'accueil a été installée avant le 24 novembre 2026. Il disparaît tout seul après quelques ouvertures ; sinon, retire l'icône et ajoute-la de nouveau. Il reste normal sur les pages de Google (connexion) et sur cette page d'aide.</p>
-</details>
-<details><summary>Le bouton « Parler » ne marche pas (exercices à dire à voix haute)</summary>
-<p>Tous les navigateurs ne savent pas écouter la voix. Cela ne marche pas avec Brave, Firefox, Opera, Edge sur téléphone, ni quand le lien s'ouvre à l'intérieur d'une application (par exemple depuis Gmail). Ouvre le site dans <b>Chrome</b> sur un téléphone ou une tablette Android, ou dans <b>Safari</b> sur un iPhone ou un iPad, puis autorise le micro quand on te le demande.</p>
-<p>Quand le micro ne peut pas servir, ou s'il n'a pas compris la phrase, deux boutons apparaissent : ton enfant dit la phrase à voix haute, puis appuie sur <b>« Je l'ai bien dit »</b> ou <b>« À retravailler »</b> pour passer à la question suivante.</p>
-</details>
-<details><summary>Gemini dit que la limite est atteinte, ou qu'il est surchargé</summary>
-<p>La clé gratuite permet un nombre limité de quiz par jour, et Gemini est parfois très demandé. Réessaie un peu plus tard ou le lendemain, ou crée ce quiz avec Claude, ChatGPT, Mistral ou Grok (voir <a href="#creer">Créer un quiz à partir d'une leçon</a>).</p>
-</details>
-<details><summary>Le quiz créé contient une question bizarre</summary>
-<p>Corrige-la ou supprime-la dans ton espace parent : onglet <b>Quiz</b>, « Modifier » (voir <a href="#modifier">Modifier ou supprimer une question</a>). Tu peux aussi la signaler à SoccaQuiz. Pour de meilleurs quiz, prends des photos nettes, bien droites, sur lesquelles toute la leçon se lit. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#resultats" target="_blank" rel="noopener">Ouvrir ↗</a></p>
-</details>
 </div>
+<details><summary>Mettre une icône sur l’écran d’accueil</summary><p>Ouvrez le lien sur l’appareil de votre enfant, dans Chrome (Android) ou Safari (iPhone, iPad).</p><ul><li><b>Android :</b> menu ⋮ → « Ajouter à l’écran d’accueil ».</li><li><b>iPhone, iPad :</b> bouton de partage → « Sur l’écran d’accueil ».</li></ul><p>Plusieurs enfants sur la même tablette ? Ouvrez une fois le lien de chacun : l’icône demandera ensuite « Qui révise ? ».</p></details>
+<details id="niveau"><summary>Facile, Moyen ou Costaud ?</summary><div class="puces"><span>🌱 <b>Facile</b> plus d’aide</span><span>🌿 <b>Moyen</b> comme d’habitude</span><span>🌳 <b>Costaud</b> moins d’aide</span></div><p>SoccaQuiz propose un niveau selon l’âge et les résultats. L’enfant peut en choisir un autre avant de jouer.</p></details>
+<details><summary>Changer le nombre de questions ou la mascotte</summary><p>Par défaut : 8 questions en maternelle, 10 au CP et au CE1, 20 ensuite. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/questions" target="_blank" rel="noopener">Questions ↗</a> <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/mascotte" target="_blank" rel="noopener">Mascotte ↗</a></p></details>
+</section>
 
-<div class="carte" id="demande">
-<h2>Poser une question à SoccaQuiz</h2>
-<p>Explique ce que tu voulais faire, ce sur quoi tu as appuyé et ce qui s'est passé (un message d'erreur, une page blanche…). SoccaQuiz te répond par mail, à l'adresse que tu indiques. Astuce : depuis ton espace parent, le bouton <b>« ? »</b> en haut à droite remplit ton adresse tout seul.</p>
+<section id="resultats">
+<h2>📈 Suivre les progrès</h2>
+<div class="duo">
+<a class="capture" href="assets/14-progres.png" target="_blank" rel="noopener"><img src="assets/14-progres.png" loading="lazy" width="390" height="844" alt="Onglet Résultats : activité, scores et temps de travail" style="object-position:top"><span>Agrandir ↗</span></a>
+<div>
+<p>L’onglet <b>Résultats</b> montre les scores, le temps passé et les notions à revoir. Cliquez sur une partie pour voir les réponses. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#resultats" target="_blank" rel="noopener">Ouvrir ↗</a></p>
+<h3>Les 4 niveaux d’une notion</h3>
+<ol class="paliers">
+<li><span aria-hidden="true">🌰</span><b>Découverte</b><small>moins de 3 réponses</small></li>
+<li><span aria-hidden="true">🌱</span><b>En progrès</b><small>moins de 7 sur 10</small></li>
+<li><span aria-hidden="true">🌳</span><b>Acquis</b><small>au moins 7 sur 10</small></li>
+<li><span aria-hidden="true">🌟</span><b>Maîtrisé</b><small>9 sur 10, sur 2 jours différents</small></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="plusieurs">
+<h2>👨‍👩‍👧 Famille et appareils</h2>
+<div class="fiches">
+<div><h3>Un autre enfant</h3><p>Réglages → <b>Ajouter un profil</b>. Il aura ses quiz, ses résultats et son lien.</p><a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/enfants" target="_blank" rel="noopener">Ouvrir ↗</a></div>
+<div><h3>Réviser vous-même</h3><p>Ajoutez un profil avec la classe <b>Adulte</b>.</p><a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/enfants" target="_blank" rel="noopener">Ouvrir ↗</a></div>
+<div><h3>L’autre parent</h3><p>Réglages → <b>Inviter l’autre parent</b>. Le lien sert une fois, pendant 24 heures, sans compte Google.</p><a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/parents" target="_blank" rel="noopener">Ouvrir ↗</a></div>
+<div><h3>Un autre appareil</h3><p>Ouvrez <a href="https://app.soccaquiz.fr/parent/">app.soccaquiz.fr/parent</a> et connectez-vous avec le même compte Google.</p></div>
+<div><h3>Le même quiz pour deux</h3><p>Onglet Quiz → <b>Partager</b>, puis cochez les enfants.</p><a class="ouvrir" href="https://app.soccaquiz.fr/parent/#quiz" target="_blank" rel="noopener">Ouvrir ↗</a></div>
+<div><h3>Un prénom à corriger</h3><p>Réglages → <b>Renommer</b>. Rien d’autre ne change.</p><a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/renommer" target="_blank" rel="noopener">Ouvrir ↗</a></div>
+</div>
+</section>
+
+<section id="supprimer">
+<h2>🧹 Remettre à zéro ou supprimer</h2>
+<p>Choisissez l’enfant, puis ouvrez Réglages → <b>Zone sensible</b>. <a class="ouvrir" href="https://app.soccaquiz.fr/parent/#reglages/supprimer" target="_blank" rel="noopener">Ouvrir ↗</a></p>
+<table>
+<thead><tr><th scope="col">Vous voulez…</th><th scope="col">Cochez</th></tr></thead>
+<tbody>
+<tr><td>Repartir de zéro</td><td>☑ Ses résultats et sa progression</td></tr>
+<tr><td>Retirer ses quiz</td><td>☑ Ses quiz</td></tr>
+<tr><td>Supprimer son compte, garder ses fichiers</td><td>☑ Supprimer le compte</td></tr>
+<tr><td>Tout supprimer</td><td>☑ ☑ ☑ Les trois cases</td></tr>
+</tbody>
+</table>
+<p class="note">Les quiz supprimés restent 30 jours dans la corbeille de votre Drive. Les autres enfants ne sont pas touchés. Supprimer le dernier enfant désinstalle SoccaQuiz.</p>
+</section>
+
+<section id="problemes">
+<h2>🛟 Un problème ?</h2>
+<details><summary>SoccaQuiz me demande de me reconnecter</summary><p>Cliquez sur <span class="bt plein">Me connecter avec Google</span> et choisissez le compte utilisé la première fois. L’autre parent, lui, doit demander un nouveau lien d’invitation.</p></details>
+<details><summary>Je ne retrouve pas mes enfants ni mes quiz</summary><p>Vous avez sans doute choisi un autre compte Google : SoccaQuiz vous prend alors pour une nouvelle famille. Reconnectez-vous avec le premier compte.</p></details>
+<details><summary>Gemini est surchargé ou la limite est atteinte</summary><p>Réessayez plus tard ou le lendemain, ou choisissez une autre méthode (voir <a href="#creer">Créer un quiz</a>).</p></details>
+<details><summary>Une question est fausse ou bizarre</summary><p>L’IA peut se tromper. Corrigez la question (voir <a href="#modifier">Corriger ou supprimer une question</a>). Des photos nettes et bien droites donnent de meilleurs quiz.</p></details>
+<details><summary>Le bouton « Parler » ne marche pas</summary><p>Ouvrez le site dans <b>Chrome</b> (Android) ou <b>Safari</b> (iPhone, iPad), puis autorisez le micro.</p></details>
+<details><summary>Comment retirer l’icône du téléphone ?</summary><p>Appui long sur l’icône SoccaQuiz, puis « Supprimer » ou « Désinstaller ».</p></details>
+<details id="maj"><summary>Faut-il faire des mises à jour ?</summary><p>Non, elles arrivent toutes seules. Vos liens, vos quiz et vos résultats ne changent pas.</p></details>
+<details><summary>Où sont mes données ?</summary><p>Dans un dossier « SoccaQuiz » de votre Google Drive. Tout est expliqué dans les <a href="confidentialite.html">règles de confidentialité</a>.</p></details>
+</section>
+
+<section id="demande">
+<h2>✉️ Poser une question</h2>
+<p>Dites-nous ce que vous vouliez faire et ce qui s’est passé. Nous vous répondrons par mail.</p>
 <form id="form-aide" novalidate>
-<label for="aide-msg">Ta question</label>
-<textarea id="aide-msg" maxlength="3000" required placeholder="ex. Mon fils ne voit pas le quiz que je viens de créer."></textarea>
-<label for="aide-mail">Ton adresse mail (pour la réponse)</label>
+<label for="aide-msg">Votre question</label>
+<textarea id="aide-msg" maxlength="3000" required placeholder="Ex. : mon enfant ne voit pas le quiz que je viens de créer."></textarea>
+<label for="aide-mail">Votre adresse mail</label>
 <input type="email" id="aide-mail" autocomplete="email" required placeholder="prenom.nom@gmail.com">
 <div class="piege" aria-hidden="true"><label for="aide-site">Ne pas remplir</label><input id="aide-site" tabindex="-1" autocomplete="off"></div>
-<p class="petit" style="margin:8px 0 0">Seuls ton adresse et ton message sont envoyés, uniquement pour te répondre (voir les <a href="confidentialite.html">règles de confidentialité</a>).</p>
+<p class="petit">Votre adresse et votre message servent uniquement à vous répondre (<a href="confidentialite.html">confidentialité</a>).</p>
 <button class="btn" type="submit" id="aide-envoyer">Envoyer</button>
 <p id="aide-etat" aria-live="polite"></p>
 </form>
-<noscript><p>Écris à <b>soccaquiz@gmail.com</b>.</p></noscript>
-</div>
-
-<p><a href="index.html">← Accueil SoccaQuiz</a> · <a href="confidentialite.html">Confidentialité</a> · Contact : soccaquiz@gmail.com</p>
+<noscript><p>Écrivez à <b>soccaquiz@gmail.com</b>.</p></noscript>
+</section>
 </main>
+<footer class="wrap"><a href="./">Accueil</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="mailto:soccaquiz@gmail.com">Contact</a></footer>
 <script>
 (function () {
   var form = document.getElementById('form-aide'), etat = document.getElementById('aide-etat'), bouton = document.getElementById('aide-envoyer');
@@ -210,29 +213,46 @@ form input:focus,form textarea:focus{outline:3px solid #d4a017;outline-offset:1p
   function dire(classe, texte) { etat.className = classe; etat.textContent = texte; }
   function parMail(message) {
     location.href = 'mailto:soccaquiz@gmail.com?subject=' + encodeURIComponent("Demande d'aide SoccaQuiz") + '&body=' + encodeURIComponent(message);
-    dire('petit', "Ta messagerie s'ouvre avec ton message : il n'y a plus qu'à l'envoyer.");
+    dire('petit', "Votre messagerie s'ouvre avec votre message : il ne reste qu'à l'envoyer.");
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var message = msg.value.trim(), email = mail.value.trim();
-    if (message.length < 10) { dire('ko', 'Décris un peu plus ce qui se passe (10 caractères au moins).'); msg.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { dire('ko', "Indique l'adresse mail où recevoir la réponse."); mail.focus(); return; }
+    if (message.length < 10) { dire('ko', 'Décrivez un peu plus ce qui se passe (10 caractères au moins).'); msg.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { dire('ko', "Indiquez l'adresse mail où recevoir la réponse."); mail.focus(); return; }
     bouton.disabled = true; dire('petit', 'Envoi…');
     fetch('https://leian.github.io/UNIVERSALQUIZ/soccaquiz.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
       .then(function (cfg) {
-        var url = cfg && typeof cfg.propositions === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.propositions) ? cfg.propositions : '';
+        var url = cfg && typeof cfg.propositions === 'string' && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|soccaquiz-reception\.soccaquiz\.workers\.dev\/)$/.test(cfg.propositions) ? cfg.propositions : '';
         if (!url) { bouton.disabled = false; return parMail(message); }
         var corps = { type: 'aide', email: email, message: message, origine: origine, piege: document.getElementById('aide-site').value };
-        return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corps) })
+        var cloudflare = url === 'https://soccaquiz-reception.soccaquiz.workers.dev/';
+        return fetch(url, { method: 'POST', mode: cloudflare ? 'cors' : 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corps) })
+          .then(function (r) {
+            if (!cloudflare) return;
+            if (!r.ok) throw new Error('Envoi non confirmé.');
+            return r.json().then(function (d) {
+              if (!d || d.ok !== true) throw new Error(d && d.erreur ? d.erreur : 'Envoi non confirmé.');
+            });
+          })
           .then(function () {
             // une seule demande : le formulaire disparaît, seule la confirmation reste
             [].forEach.call(form.querySelectorAll('label, textarea, input, .piege, p.petit, button'), function (x) { x.hidden = true; x.style.display = 'none'; });
-            dire('ok', '✅ Envoyé. SoccaQuiz te répondra par mail à ' + email + '.');
+            dire('ok', cloudflare ? '✅ Demande reçue. SoccaQuiz vous répondra par mail à ' + email + '.' : 'Demande transmise. Si vous ne recevez pas de réponse, écrivez à soccaquiz@gmail.com.');
           })
-          .catch(function () { bouton.disabled = false; dire('ko', "L'envoi n'a pas marché. Réessaie, ou écris à soccaquiz@gmail.com."); });
+          .catch(function () { bouton.disabled = false; dire('ko', "Envoi non confirmé. Réessayez, ou écrivez à soccaquiz@gmail.com."); });
       });
   });
+})();
+
+// lien vers une réponse repliée (#modifier, #maj…) : on l'ouvre
+(function () {
+  function ouvrir() {
+    var cible = document.getElementById(location.hash.slice(1));
+    if (cible && cible.tagName === 'DETAILS') { cible.open = true; cible.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', ouvrir); ouvrir();
 })();
 </script>
 </body>
