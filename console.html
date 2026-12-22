@@ -23,12 +23,7 @@ body{color:#2a1f1a}
 .console-actions a{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;text-align:center;line-height:1.35;margin:0;padding:12px 16px;border:2px solid transparent;border-radius:12px;font-size:1rem}
 .console-actions .secondaire{background:#fff;border-color:#eadfce;color:#2a1f1a}
 .console-actions .secondaire:hover{background:#fff8ef;border-color:#d5a333}
-.console-actions a:focus-visible,.console-sortie a:focus-visible,.console-sortie summary:focus-visible{outline:3px solid #9b6103;outline-offset:3px}
-.console-sortie{margin-top:20px;text-align:center}
-.console-sortie summary{cursor:pointer;color:#b3001b;font-weight:600;list-style-position:inside;padding:8px}
-.console-avertissement{background:#fff8ef;border:1px solid #eadfce;border-radius:12px;margin-top:10px;padding:12px 14px;font-size:.92rem;text-align:left}
-.console-avertissement p{margin:0 0 10px}
-.console-avertissement a{display:inline-block;font-weight:600;padding:6px 0}
+.console-actions a:focus-visible{outline:3px solid #9b6103;outline-offset:3px}
 .console-aide{margin:16px 0 0;color:#675548;font-size:.88rem;text-align:center}
 @media(max-width:360px){.console-carte{padding:16px}.console-marque img{width:48px;height:48px}}
 </style>
@@ -38,20 +33,13 @@ body{color:#2a1f1a}
   <h1 class="console-marque"><img src="logo-120.png" width="56" height="56" alt=""><span>Socca<span>Quiz</span></span></h1>
   <p class="console-sous-titre">Console d’administration</p>
   <section class="carte console-carte" aria-label="Accès administrateur">
-    <p class="console-compte"><strong>Compte administrateur requis</strong><span>soccaquiz@gmail.com</span></p>
+    <p class="console-compte"><strong>Compte administrateur requis</strong><span>Compte Cloudflare soccaquiz@gmail.com</span></p>
     <div class="console-actions">
-      <a class="btn" href="https://script.google.com/macros/s/AKfycbxsZ8JGrlVuVaX6LyKZXYi5qFnMUen5PNs73QCaeGhu17HVdz8DaKikl2DH5uY6J2V8/exec">Ouvrir la console</a>
-      <a class="btn secondaire" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycbxsZ8JGrlVuVaX6LyKZXYi5qFnMUen5PNs73QCaeGhu17HVdz8DaKikl2DH5uY6J2V8%2Fexec">Choisir un autre compte Google</a>
+      <a class="btn" href="https://soccaquiz-console.soccaquiz.workers.dev/">Ouvrir la console</a>
+      <a class="btn secondaire" href="https://script.google.com/macros/s/AKfycbxsZ8JGrlVuVaX6LyKZXYi5qFnMUen5PNs73QCaeGhu17HVdz8DaKikl2DH5uY6J2V8/exec">Ancienne console (archives, compte Google)</a>
     </div>
-    <details class="console-sortie">
-      <summary>Se déconnecter de Google</summary>
-      <div class="console-avertissement">
-        <p>Cette action peut déconnecter tous vos comptes Google dans ce navigateur, y compris Gmail et Drive. Vous pourrez ensuite revenir ici et vous reconnecter.</p>
-        <a href="https://accounts.google.com/Logout" target="_blank" rel="noopener noreferrer">Confirmer la déconnexion Google (nouvel onglet)</a>
-      </div>
-    </details>
   </section>
-  <p class="console-aide">Si Google ouvre le mauvais compte, ouvrez cette page dans une fenêtre de navigation privée et connectez-vous au compte administrateur.</p>
+  <p class="console-aide">Depuis le 22 décembre 2026, les nouvelles demandes arrivent dans la console Cloudflare. L’ancienne console ne sert plus qu’à consulter les archives et à envoyer des mails.</p>
 </main>
 </body>
 </html>
