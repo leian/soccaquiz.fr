@@ -92,10 +92,13 @@ h1 em { color:var(--red); font-style:normal; }
 .confetti { position:absolute; inset:-20px; overflow:hidden; pointer-events:none; z-index:1; }
 .confetti i { position:absolute; top:-14px; width:9px; height:14px; border-radius:2px; opacity:0; animation:confetti 2.4s ease-in both; }
 .jump { animation:jump .6s ease-in-out 3; }
-.sway { transform-origin:50% 90%; animation:sway .9s ease-in-out 3; }
+/* Bande de 6 images : chaque étape saute à l'image suivante ; la 6e (pouce levé) reste affichée. */
+.final-head .courage { object-fit:cover; object-position:100% 0; }
+.encourage { animation:encourage 1.5s step-end 1 both; }
 @keyframes confetti { 0% { opacity:1; transform:translateY(0) rotate(0); } 80% { opacity:1; } 100% { opacity:0; transform:translateY(540px) rotate(680deg); } }
 @keyframes jump { 50% { transform:translateY(-14px) scale(1.06); } }
-@keyframes sway { 25% { transform:rotate(-7deg); } 75% { transform:rotate(7deg); } }
+/* 200, 180, 150, 270, 200 puis 500 ms */
+@keyframes encourage { 0% { object-position:0 0; } 13.333% { object-position:20% 0; } 25.333% { object-position:40% 0; } 35.333% { object-position:60% 0; } 53.333% { object-position:80% 0; } 66.667%,100% { object-position:100% 0; } }
 .demo>.note { margin:0; }
 
 .strip { background:#f9e9cf; border-block:1px solid #eddbbd; }
@@ -181,4 +184,4 @@ footer .note { margin-top:12px; }
   .level-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
   .privacy { margin-inline:16px; padding:24px 16px; }
 }
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .jump,.sway { animation:none; } .confetti { display:none; } .demo-bar span { transition:none; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .jump,.encourage { animation:none; } .confetti { display:none; } .demo-bar span { transition:none; } }

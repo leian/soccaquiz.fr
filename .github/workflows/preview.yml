@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/preview-public/assets"
-          for file in index.html aide.html confidentialite.html accueil.css style.css demo.js _headers icone.png icone-96.png logo-120.png assets/06-lecons-ajoutees.png assets/09-partage.png assets/15-schema-zone.png assets/10-11-revisions.png assets/14-progres.png assets/college.webp assets/explorateurs.webp assets/college-bravo.webp assets/college-encouragement.webp assets/lecteurs.webp assets/lycee-gothique.webp assets/parent.webp assets/petits.webp; do
+          for file in index.html aide.html confidentialite.html accueil.css style.css demo.js _headers icone.png icone-96.png logo-120.png assets/06-lecons-ajoutees.png assets/09-partage.png assets/15-schema-zone.png assets/10-11-revisions.png assets/14-progres.png assets/college.webp assets/explorateurs.webp assets/college-bravo.webp assets/college-encouragement-anim.webp assets/lecteurs.webp assets/lycee-gothique.webp assets/parent.webp assets/petits.webp; do
             test -f "$file" && test ! -L "$file"
             cp -- "$file" "$RUNNER_TEMP/preview-public/$file"
           done
