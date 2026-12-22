@@ -97,7 +97,7 @@ function afficherBilan() {
 
 function animerBilan() {
   const parfait = reussies.size === QUESTIONS.length;
-  const mascotte = $(parfait ? 'mascot-bravo' : 'mascot-courage'), effet = parfait ? 'jump' : 'encourage';
+  const mascotte = $(parfait ? 'mascot-bravo' : 'mascot-courage'), effet = parfait ? 'bravo-joue' : 'encourage';
   mascotte.classList.remove(effet);
   void mascotte.offsetWidth; // relance l'animation
   mascotte.classList.add(effet);
