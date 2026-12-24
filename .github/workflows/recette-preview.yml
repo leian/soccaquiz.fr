@@ -87,6 +87,19 @@ jobs:
                 await step(() => choice('vrai').click());
                 await step(next);
                 const win = { todo: await page.locator('#review .todo').count(), bravo: await page.locator('#mascot-bravo').isVisible(), confetti: await page.locator('#confetti i').count(), title: await page.locator('#final-title').textContent() };
+                // Anglais (écoute) et géographie (carte) : tout juste, sans déplacer la page.
+                const autres = {};
+                for (const [quiz, reponses] of Object.entries({ anglais:['under','behind','red'], france:['bidassoa','bresil','vrai'] })) {
+                  await step(() => page.locator(`[data-quiz=${quiz}]`).click());
+                  const ecoutes = [];
+                  for (const [i, r] of reponses.entries()) {
+                    ecoutes.push(await page.locator('#ecouter').isVisible());
+                    if (ecoutes[i]) { await step(() => page.locator('#ecouter').click()); await step(async () => { if (await page.locator('#lire').isVisible()) await page.locator('#lire').click(); }); }
+                    await step(() => i ? choice(r).click() : zone(r).click());
+                    await step(next);
+                  }
+                  autres[quiz] = { ecoutes, done: await page.locator('#review .done').count() };
+                }
                 const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
                 const after = { heights, scrollWidth, review, step1, win };
                 console.log(JSON.stringify({requested:width,...metrics,after,wrong,good,errors}));
@@ -104,6 +117,7 @@ jobs:
                   assert.deepEqual(review,{todo:2,done:1,replay:'Rejouer les 2 questions ratées',courage:true,confetti:0});
                   assert.equal(step1,'Question 1 / 2');
                   assert.equal(win.todo,0); assert.ok(win.bravo && win.confetti>0 && /Bravo/.test(win.title),'réussite animée');
+                  assert.deepEqual(autres,{anglais:{ecoutes:[true,false,true],done:3},france:{ecoutes:[false,false,false],done:3}});
                   assert.equal(errors.length,0);
                 } catch(e) { failures.push(width+': '+e.message); }
                 await page.close();

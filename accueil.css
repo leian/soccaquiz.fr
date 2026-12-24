@@ -57,6 +57,17 @@ h1 em { color:var(--red); font-style:normal; }
 .demo-bar { height:7px; border-radius:9px; background:#f0e6d8; margin-bottom:12px; overflow:hidden; }
 .demo-bar span { display:block; height:100%; width:0; background:var(--green); border-radius:9px; transition:width .3s; }
 .cell { display:block; flex:1 1 auto; width:100%; height:0; min-height:clamp(150px,16vw,190px); background:#f6f1e7; border-radius:12px; margin:8px 0 10px; }
+.cell[hidden],.ecoute[hidden],.ecoute [hidden] { display:none; }
+#schema-france { background:#d3ebfa; }
+#schema-france .correct>circle,#schema-france .wrong>circle { stroke-width:26; }
+#schema-france [role=button]:focus-visible>circle { stroke-width:26; }
+.demo-choix { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
+.demo-choix button,.ecoute button { min-height:44px; border:1.5px solid var(--line); border-radius:10px; background:white; color:var(--ink); font-weight:700; font-size:.88rem; cursor:pointer; padding:6px 4px; }
+.demo-choix button:hover,.ecoute button:hover { background:#fff5e3; border-color:var(--red); }
+.demo-choix button[aria-pressed=true] { background:var(--red); border-color:var(--red); color:white; }
+.ecoute { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.ecoute button { padding-inline:14px; }
+.ecoute p { margin:0; flex:1 1 130px; font-weight:650; font-size:.92rem; }
 .cell [role=button] { cursor:pointer; outline:none; }
 .cell [role=button]:hover>:first-child { filter:brightness(.95); }
 .cell [role=button]:focus-visible>* { stroke:#155db0; stroke-width:6; }

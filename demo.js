@@ -1,19 +1,48 @@
 'use strict';
 // Quiz de présentation uniquement. Aucun moteur, réseau ou stockage.
 const $ = id => document.getElementById(id);
-const QUESTIONS = [
-  { texte: 'Touche le noyau de la cellule.', zone: true, bonne: 'noyau',
-    ok: 'Bonne réponse ! Le noyau est la grande zone ronde.',
-    ko: 'Pas tout à fait : le noyau est la grande zone ronde, entourée en vert.' },
-  { texte: 'Que fournissent les mitochondries, en orange, à la cellule ?', bonne: 'energie',
-    choix: [['paroi', 'Une paroi rigide'], ['energie', 'De l’énergie'], ['lumiere', 'De la lumière']],
-    ok: 'Bonne réponse ! Les mitochondries produisent l’énergie utilisable par la cellule.',
-    ko: 'La bonne réponse est l’énergie : les mitochondries la rendent utilisable par la cellule.' },
-  { texte: 'Vrai ou faux ? La membrane entoure la cellule.', bonne: 'vrai',
-    choix: [['vrai', 'Vrai'], ['faux', 'Faux']],
-    ok: 'Bonne réponse ! La membrane délimite la cellule et contrôle les échanges.',
-    ko: 'C’est vrai : la membrane délimite la cellule et contrôle les échanges.' },
-];
+const QUIZ = {
+  cellule: { sujet: 'Sciences · La cellule', schema: 'cell', bravo: 'tu connais la cellule.', questions: [
+    { texte: 'Touche le noyau de la cellule.', zone: true, bonne: 'noyau',
+      ok: 'Bonne réponse ! Le noyau est la grande zone ronde.',
+      ko: 'Pas tout à fait : le noyau est la grande zone ronde, entourée en vert.' },
+    { texte: 'Que fournissent les mitochondries, en orange, à la cellule ?', bonne: 'energie',
+      choix: [['paroi', 'Une paroi rigide'], ['energie', 'De l’énergie'], ['lumiere', 'De la lumière']],
+      ok: 'Bonne réponse ! Les mitochondries produisent l’énergie utilisable par la cellule.',
+      ko: 'La bonne réponse est l’énergie : les mitochondries la rendent utilisable par la cellule.' },
+    { texte: 'Vrai ou faux ? La membrane entoure la cellule.', bonne: 'vrai',
+      choix: [['vrai', 'Vrai'], ['faux', 'Faux']],
+      ok: 'Bonne réponse ! La membrane délimite la cellule et contrôle les échanges.',
+      ko: 'C’est vrai : la membrane délimite la cellule et contrôle les échanges.' },
+  ] },
+  anglais: { sujet: 'Anglais · Le ballon', schema: 'schema-anglais', bravo: 'ton oreille est au point.', questions: [
+    { texte: 'Écoute, puis touche le bon dessin.', zone: true, bonne: 'under', dire: 'The ball is under the table.',
+      ok: 'Bonne réponse ! « Under » veut dire « sous » : le ballon est sous la table.',
+      ko: 'La phrase était « The ball is under the table ». « Under » veut dire « sous » : dessin B.' },
+    { texte: 'Dessin C : « The ball is … the table. »', bonne: 'behind',
+      choix: [['on', 'on'], ['behind', 'behind'], ['under', 'under']],
+      ok: 'Bonne réponse ! « Behind » veut dire « derrière ».',
+      ko: 'La bonne réponse est « behind », derrière. « On » veut dire « sur » et « under », « sous ».' },
+    { texte: 'Écoute la question. Que réponds-tu ?', bonne: 'red', dire: 'What colour is the ball?',
+      choix: [['table', 'It’s on the table.'], ['yes', 'Yes, it is.'], ['red', 'It’s red.']],
+      ok: 'Bonne réponse ! « What colour…? » demande la couleur : le ballon est rouge.',
+      ko: 'La question était « What colour is the ball? » : on demande la couleur, donc « It’s red ».' },
+  ] },
+  france: { sujet: 'Géographie · France', schema: 'schema-france', bravo: 'la France n’a plus de secret pour toi.', questions: [
+    { texte: 'Une île est française six mois, puis espagnole six mois. Où est-elle ?', zone: true, bonne: 'bidassoa',
+      ok: 'Bonne réponse ! L’île des Faisans, sur un fleuve frontière, change de pays deux fois par an.',
+      ko: 'C’est le point C : l’île des Faisans, sur un fleuve entre la France et l’Espagne.' },
+    { texte: 'Avec quel pays la France a-t-elle sa plus longue frontière terrestre ?', bonne: 'bresil',
+      choix: [['espagne', 'L’Espagne'], ['bresil', 'Le Brésil'], ['allemagne', 'L’Allemagne']],
+      ok: 'Bonne réponse ! La Guyane, en Amérique du Sud, touche le Brésil sur environ 730 km.',
+      ko: 'C’est le Brésil ! La Guyane, en Amérique du Sud, le touche sur environ 730 km.' },
+    { texte: 'Vrai ou faux ? La France a plus de fuseaux horaires que la Russie.', bonne: 'vrai',
+      choix: [['vrai', 'Vrai'], ['faux', 'Faux']],
+      ok: 'Bonne réponse ! Avec ses terres lointaines, la France en compte 12, contre 11 pour la Russie.',
+      ko: 'C’est vrai : avec ses terres lointaines, la France en compte 12, contre 11 pour la Russie.' },
+  ] },
+};
+let quiz = QUIZ.cellule, QUESTIONS = quiz.questions;
 // Registre (AGENTS.md d'UNIVERSALQUIZ) : l'essai s'adresse à un élève, donc tutoiement ; la page autour vouvoie le parent.
 // Titres du bilan selon le nombre de réussites : encourageants, mais fidèles au score.
 const TITRES = [
@@ -23,13 +52,49 @@ const TITRES = [
   ['Plus qu’une à revoir !', 'Tu y es presque !', 'Encore une et c’est gagné !'],
   ['Bravo, tout est réussi !'],
 ];
-const zones = [...$('cell').querySelectorAll('[data-zone]')];
+const zonesDe = q => [...$(q.schema).querySelectorAll('[data-zone]')];
+let zones = zonesDe(quiz);
 const reussies = new Set();
 let serie = [], position = 0, repondu = false, dernierTitre = '';
+
+// Écoute : voix anglaise de l'appareil, de préférence locale ; sans elle, la phrase s'affiche.
+const voixDispo = () => 'speechSynthesis' in window ? speechSynthesis.getVoices() : [];
+function voixAnglaise() {
+  const l = v => v.lang.replace('_', '-').toLowerCase(), en = voixDispo().filter(v => l(v).startsWith('en'));
+  return en.find(v => l(v) === 'en-gb' && v.localService) || en.find(v => v.localService) || en[0];
+}
+const taire = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); };
+function montrerPhrase() { $('phrase').hidden = false; $('lire').hidden = true; }
+function ecouter() {
+  taire();
+  const voix = voixAnglaise();
+  if (!voix) montrerPhrase();
+  if (!('speechSynthesis' in window) || (!voix && voixDispo().length)) return; // jamais une voix française pour de l'anglais
+  const u = new SpeechSynthesisUtterance(QUESTIONS[serie[position]].dire);
+  u.lang = 'en-GB'; u.rate = .85;
+  if (voix) u.voice = voix;
+  u.onerror = e => { if (!['canceled', 'interrupted'].includes(e.error)) montrerPhrase(); };
+  speechSynthesis.speak(u);
+}
+voixDispo(); // lance le chargement des voix
+
+function choisirQuiz(cle) {
+  quiz = QUIZ[cle];
+  QUESTIONS = quiz.questions;
+  zones = zonesDe(quiz);
+  $('demo-sujet').textContent = quiz.sujet;
+  for (const q of Object.values(QUIZ)) $(q.schema).toggleAttribute('hidden', q !== quiz);
+  for (const b of $('demo-choix').children) b.setAttribute('aria-pressed', b.dataset.quiz === cle);
+}
 
 function afficherQuestion() {
   const q = QUESTIONS[serie[position]];
   repondu = false;
+  taire();
+  $('ecoute').hidden = !q.dire;
+  $('phrase').textContent = q.dire || '';
+  $('phrase').hidden = true;
+  $('lire').hidden = false;
   $('demo-final').hidden = true;
   $('demo-play').hidden = false;
   $('demo-step').textContent = `Question ${position + 1} / ${serie.length}`;
@@ -50,7 +115,7 @@ function afficherQuestion() {
     return b;
   }));
   $('demo-result').hidden = false;
-  $('feedback').textContent = q.zone ? 'Touche la bonne zone sur le schéma.' : 'Choisis une réponse.';
+  $('feedback').textContent = q.zone ? 'Touche la bonne zone sur l’image.' : 'Choisis une réponse.';
   $('next').hidden = true;
   $('next').textContent = position + 1 < serie.length ? 'Question suivante' : 'Voir mon résultat';
 }
@@ -58,6 +123,7 @@ function afficherQuestion() {
 function repondre(cle) {
   if (repondu) return;
   repondu = true;
+  if (QUESTIONS[serie[position]].dire) montrerPhrase();
   $('mascot-bravo').loading = $('mascot-courage').loading = 'eager'; // chargées dès la première réponse
   const numero = serie[position], q = QUESTIONS[numero], juste = cle === q.bonne;
   if (juste) reussies.add(numero);
@@ -81,7 +147,7 @@ function afficherBilan() {
   $('demo-step').textContent = 'Quiz terminé';
   const titres = TITRES[reussies.size].filter(t => t !== dernierTitre || parfait); // jamais deux fois de suite le même
   $('final-title').textContent = dernierTitre = titres[Math.floor(Math.random() * titres.length)];
-  $('final-text').textContent = `${reussies.size} / ${total} — ` + (parfait ? 'tu connais la cellule.' : rates > 1 ? `${rates} questions à rejouer.` : 'une question à rejouer.');
+  $('final-text').textContent = `${reussies.size} / ${total} — ` + (parfait ? quiz.bravo : rates > 1 ? `${rates} questions à rejouer.` : 'une question à rejouer.');
   $('mascot-bravo').hidden = !parfait;
   $('mascot-courage').hidden = parfait;
   $('review').replaceChildren(...QUESTIONS.map((q, i) => {
@@ -126,20 +192,26 @@ function fixerHauteur() {
   if (repondu || position || !$('demo-final').hidden) { scene.style.minHeight = '0px'; return; } // partie en cours : hauteur libre
   scene.style.minHeight = '0px';
   let max = 0;
-  serie = QUESTIONS.map((_, i) => i);
-  for (position = 0; position < QUESTIONS.length; position++) {
-    afficherQuestion();
-    for (const message of [QUESTIONS[position].ok, QUESTIONS[position].ko]) {
-      $('feedback').textContent = message;
+  const cleActive = Object.keys(QUIZ).find(cle => QUIZ[cle] === quiz);
+  for (const cle of Object.keys(QUIZ)) { // hauteur commune : changer de quiz ne bouge pas la page
+    choisirQuiz(cle);
+    serie = QUESTIONS.map((_, i) => i);
+    for (position = 0; position < QUESTIONS.length; position++) {
+      afficherQuestion();
+      if (QUESTIONS[position].dire) montrerPhrase();
+      for (const message of [QUESTIONS[position].ok, QUESTIONS[position].ko]) {
+        $('feedback').textContent = message;
+        max = Math.max(max, scene.offsetHeight);
+      }
+    }
+    reussies.clear();
+    afficherBilan();
+    for (const titre of TITRES.flat()) {
+      $('final-title').textContent = titre;
       max = Math.max(max, scene.offsetHeight);
     }
   }
-  reussies.clear();
-  afficherBilan();
-  for (const titre of TITRES.flat()) {
-    $('final-title').textContent = titre;
-    max = Math.max(max, scene.offsetHeight);
-  }
+  choisirQuiz(cleActive);
   dernierTitre = '';
   dejaVues.forEach(i => reussies.add(i));
   ({ serie, position } = etat);
@@ -147,12 +219,23 @@ function fixerHauteur() {
   scene.style.minHeight = `${max}px`;
 }
 
-for (const z of zones) {
+for (const z of Object.values(QUIZ).flatMap(zonesDe)) {
   z.addEventListener('click', () => { if (z.hasAttribute('tabindex')) repondre(z.dataset.zone); });
   z.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && z.hasAttribute('tabindex')) { e.preventDefault(); repondre(z.dataset.zone); }
   });
 }
+$('ecouter').addEventListener('click', ecouter);
+$('lire').addEventListener('click', () => { montrerPhrase(); $('ecouter').focus({ preventScroll: true }); });
+$('demo-choix').addEventListener('click', e => {
+  const b = e.target.closest('[data-quiz]');
+  if (!b) return;
+  const carte = $('schema-france').querySelector('image'); // carte chargée à la demande
+  if (b.dataset.quiz === 'france' && !carte.hasAttribute('href')) carte.setAttribute('href', carte.dataset.href);
+  reussies.clear();
+  choisirQuiz(b.dataset.quiz);
+  jouer(QUESTIONS.map((_, i) => i), false);
+});
 $('next').addEventListener('click', () => {
   if (++position < serie.length) {
     afficherQuestion();
