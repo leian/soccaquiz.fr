@@ -198,6 +198,7 @@ function fixerHauteur() {
     serie = QUESTIONS.map((_, i) => i);
     for (position = 0; position < QUESTIONS.length; position++) {
       afficherQuestion();
+      max = Math.max(max, scene.offsetHeight); // avec « Lire la phrase », avant de l'afficher
       if (QUESTIONS[position].dire) montrerPhrase();
       for (const message of [QUESTIONS[position].ok, QUESTIONS[position].ko]) {
         $('feedback').textContent = message;
