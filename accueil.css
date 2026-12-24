@@ -58,7 +58,7 @@ h1 em { color:var(--red); font-style:normal; }
 .demo-bar span { display:block; height:100%; width:0; background:var(--green); border-radius:9px; transition:width .3s; }
 .cell { display:block; flex:1 1 auto; width:100%; height:0; min-height:clamp(150px,16vw,190px); background:#f6f1e7; border-radius:12px; margin:8px 0 10px; }
 .cell[hidden],.ecoute[hidden],.ecoute [hidden] { display:none; }
-#schema-france { background:#d3ebfa; }
+#schema-france,.carte { background:#d3ebfa; }
 #schema-france .correct>circle,#schema-france .wrong>circle { stroke-width:26; }
 #schema-france [role=button]:focus-visible>circle { stroke-width:26; }
 .demo-choix { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }

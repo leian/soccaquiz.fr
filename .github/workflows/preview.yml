@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/preview-public/assets"
-          for file in index.html aide.html confidentialite.html accueil.css style.css demo.js _headers icone.png icone-96.png logo-120.png assets/06-lecons-ajoutees.png assets/09-partage.png assets/15-schema-zone.png assets/10-11-revisions.png assets/14-progres.png assets/college.webp assets/explorateurs.webp assets/france-regions.webp assets/college-bravo-anim.webp assets/college-encouragement-anim.webp assets/lecteurs.webp assets/lycee-gothique.webp assets/parent.webp assets/petits.webp; do
+          for file in index.html aide.html confidentialite.html accueil.css style.css demo.js _headers icone.png icone-96.png logo-120.png assets/06-lecons-ajoutees.png assets/09-partage.png assets/15-schema-zone.png assets/10-11-revisions.png assets/14-progres.png assets/college.webp assets/explorateurs.webp assets/france-regions.webp assets/carte-guyane.svg assets/carte-france-monde.svg assets/college-bravo-anim.webp assets/college-encouragement-anim.webp assets/lecteurs.webp assets/lycee-gothique.webp assets/parent.webp assets/petits.webp; do
             test -f "$file" && test ! -L "$file"
             cp -- "$file" "$RUNNER_TEMP/preview-public/$file"
           done
@@ -40,7 +40,7 @@ jobs:
           grep -Fq 'X-Robots-Tag: noindex, nofollow' "$RUNNER_TEMP/preview-public/_headers"
           node --check "$RUNNER_TEMP/preview-public/demo.js"
           printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/preview-public/version-preview.txt"
-          test "$(find "$RUNNER_TEMP/preview-public" -type f | wc -l)" -eq 25
+          test "$(find "$RUNNER_TEMP/preview-public" -type f | wc -l)" -eq 27
 
       - name: Installer Wrangler sans jeton
         shell: bash

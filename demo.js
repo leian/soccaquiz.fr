@@ -19,11 +19,11 @@ const QUIZ = {
     { texte: 'Écoute, puis touche le bon dessin.', zone: true, bonne: 'under', dire: 'The ball is under the table.',
       ok: 'Bonne réponse ! « Under » veut dire « sous » : le ballon est sous la table.',
       ko: 'La phrase était « The ball is under the table ». « Under » veut dire « sous » : dessin B.' },
-    { texte: 'Dessin C : « The ball is … the table. »', bonne: 'behind',
+    { texte: 'Complète : « The ball is … the table. »', schema: 'schema-derriere', bonne: 'behind',
       choix: [['on', 'on'], ['behind', 'behind'], ['under', 'under']],
       ok: 'Bonne réponse ! « Behind » veut dire « derrière ».',
       ko: 'La bonne réponse est « behind », derrière. « On » veut dire « sur » et « under », « sous ».' },
-    { texte: 'Écoute la question. Que réponds-tu ?', bonne: 'red', dire: 'What colour is the ball?',
+    { texte: 'Écoute la question. Que réponds-tu ?', schema: 'schema-ballon', bonne: 'red', dire: 'What colour is the ball?',
       choix: [['table', 'It’s on the table.'], ['yes', 'Yes, it is.'], ['red', 'It’s red.']],
       ok: 'Bonne réponse ! « What colour…? » demande la couleur : le ballon est rouge.',
       ko: 'La question était « What colour is the ball? » : on demande la couleur, donc « It’s red ».' },
@@ -32,11 +32,11 @@ const QUIZ = {
     { texte: 'Une île est française six mois, puis espagnole six mois. Où est-elle ?', zone: true, bonne: 'bidassoa',
       ok: 'Bonne réponse ! L’île des Faisans, sur un fleuve frontière, change de pays deux fois par an.',
       ko: 'C’est le point C : l’île des Faisans, sur un fleuve entre la France et l’Espagne.' },
-    { texte: 'Avec quel pays la France a-t-elle sa plus longue frontière terrestre ?', bonne: 'bresil',
-      choix: [['espagne', 'L’Espagne'], ['bresil', 'Le Brésil'], ['allemagne', 'L’Allemagne']],
-      ok: 'Bonne réponse ! La Guyane, en Amérique du Sud, touche le Brésil sur environ 730 km.',
-      ko: 'C’est le Brésil ! La Guyane, en Amérique du Sud, le touche sur environ 730 km.' },
-    { texte: 'Vrai ou faux ? La France a plus de fuseaux horaires que la Russie.', bonne: 'vrai',
+    { texte: 'En rouge, la plus longue frontière terrestre de la France. Avec quel pays ?', schema: 'schema-guyane', bonne: 'bresil',
+      choix: [['suriname', 'Le Suriname'], ['bresil', 'Le Brésil'], ['argentine', 'L’Argentine']],
+      ok: 'Bonne réponse ! La Guyane touche le Brésil sur environ 730 km, plus que la frontière espagnole.',
+      ko: 'C’est le Brésil ! La Guyane le touche sur environ 730 km, plus que la frontière espagnole.' },
+    { texte: 'Vrai ou faux ? La France a plus de fuseaux horaires que la Russie.', schema: 'schema-monde', bonne: 'vrai',
       choix: [['vrai', 'Vrai'], ['faux', 'Faux']],
       ok: 'Bonne réponse ! Avec ses terres lointaines, la France en compte 12, contre 11 pour la Russie.',
       ko: 'C’est vrai : avec ses terres lointaines, la France en compte 12, contre 11 pour la Russie.' },
@@ -83,7 +83,6 @@ function choisirQuiz(cle) {
   QUESTIONS = quiz.questions;
   zones = zonesDe(quiz);
   $('demo-sujet').textContent = quiz.sujet;
-  for (const q of Object.values(QUIZ)) $(q.schema).toggleAttribute('hidden', q !== quiz);
   for (const b of $('demo-choix').children) b.setAttribute('aria-pressed', b.dataset.quiz === cle);
 }
 
@@ -91,6 +90,7 @@ function afficherQuestion() {
   const q = QUESTIONS[serie[position]];
   repondu = false;
   taire();
+  for (const s of document.querySelectorAll('.cell')) s.toggleAttribute('hidden', s.id !== (q.schema || quiz.schema)); // chaque question a son image
   $('ecoute').hidden = !q.dire;
   $('phrase').textContent = q.dire || '';
   $('phrase').hidden = true;
@@ -231,8 +231,7 @@ $('lire').addEventListener('click', () => { montrerPhrase(); $('ecouter').focus(
 $('demo-choix').addEventListener('click', e => {
   const b = e.target.closest('[data-quiz]');
   if (!b) return;
-  const carte = $('schema-france').querySelector('image'); // carte chargée à la demande
-  if (b.dataset.quiz === 'france' && !carte.hasAttribute('href')) carte.setAttribute('href', carte.dataset.href);
+  if (b.dataset.quiz === 'france') for (const i of document.querySelectorAll('.cell image:not([href])')) i.setAttribute('href', i.dataset.href); // cartes chargées à la demande
   reussies.clear();
   choisirQuiz(b.dataset.quiz);
   jouer(QUESTIONS.map((_, i) => i), false);
