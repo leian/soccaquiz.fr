@@ -1,5 +1,5 @@
 'use strict';
-// Quiz de présentation uniquement. Aucun moteur, réseau ou stockage.
+// Quiz de présentation uniquement. Aucun moteur, service externe ou stockage.
 const $ = id => document.getElementById(id);
 const QUIZ = {
   cellule: { sujet: 'Sciences · La cellule', schema: 'cell', bravo: 'tu connais la cellule.', questions: [
@@ -16,14 +16,14 @@ const QUIZ = {
       ko: 'C’est vrai : la membrane délimite la cellule et contrôle les échanges.' },
   ] },
   anglais: { sujet: 'Anglais · Le ballon', schema: 'schema-anglais', bravo: 'ton oreille est au point.', questions: [
-    { texte: 'Écoute, puis touche le bon dessin.', zone: true, bonne: 'under', dire: 'The ball is under the table.',
+    { texte: 'Écoute, puis touche le bon dessin.', zone: true, bonne: 'under', dire: 'The ball is under the table.', son: 'assets/anglais-under.mp3',
       ok: 'Bonne réponse ! « Under » veut dire « sous » : le ballon est sous la table.',
       ko: 'La phrase était « The ball is under the table ». « Under » veut dire « sous » : dessin B.' },
     { texte: 'Complète : « The ball is … the table. »', schema: 'schema-derriere', bonne: 'behind',
       choix: [['on', 'on'], ['behind', 'behind'], ['under', 'under']],
       ok: 'Bonne réponse ! « Behind » veut dire « derrière ».',
       ko: 'La bonne réponse est « behind », derrière. « On » veut dire « sur » et « under », « sous ».' },
-    { texte: 'Écoute la question. Que réponds-tu ?', schema: 'schema-ballon', bonne: 'red', dire: 'What colour is the ball?',
+    { texte: 'Écoute la question. Que réponds-tu ?', schema: 'schema-ballon', bonne: 'red', dire: 'What colour is the ball?', son: 'assets/anglais-colour.mp3',
       choix: [['table', 'It’s on the table.'], ['yes', 'Yes, it is.'], ['red', 'It’s red.']],
       ok: 'Bonne réponse ! « What colour…? » demande la couleur : le ballon est rouge.',
       ko: 'La question était « What colour is the ball? » : on demande la couleur, donc « It’s red ».' },
@@ -55,28 +55,19 @@ const TITRES = [
 const zonesDe = q => [...$(q.schema).querySelectorAll('[data-zone]')];
 let zones = zonesDe(quiz);
 const reussies = new Set();
-let serie = [], position = 0, repondu = false, dernierTitre = '';
+let serie = [], position = 0, repondu = false, dernierTitre = '', mesure = false;
 
-// Écoute : voix anglaise de l'appareil, de préférence locale ; sans elle, la phrase s'affiche.
-const voixDispo = () => 'speechSynthesis' in window ? speechSynthesis.getVoices() : [];
-function voixAnglaise() {
-  const l = v => v.lang.replace('_', '-').toLowerCase(), en = voixDispo().filter(v => l(v).startsWith('en'));
-  return en.find(v => l(v) === 'en-gb' && v.localService) || en.find(v => v.localService) || en[0];
-}
-const taire = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); };
+// Écoute : phrases enregistrées, pour ne pas dépendre des voix installées sur l'appareil.
+const son = new Audio();
+son.preload = 'auto';
+const etatSon = () => $('ecouter').classList.toggle('joue', !son.paused && !son.ended);
+for (const e of ['playing', 'pause', 'ended']) son.addEventListener(e, etatSon);
+const taire = () => son.pause();
 function montrerPhrase() { $('phrase').hidden = false; $('lire').hidden = true; }
 function ecouter() {
-  taire();
-  const voix = voixAnglaise();
-  if (!voix) montrerPhrase();
-  if (!('speechSynthesis' in window) || (!voix && voixDispo().length)) return; // jamais une voix française pour de l'anglais
-  const u = new SpeechSynthesisUtterance(QUESTIONS[serie[position]].dire);
-  u.lang = 'en-GB'; u.rate = .85;
-  if (voix) u.voice = voix;
-  u.onerror = e => { if (!['canceled', 'interrupted'].includes(e.error)) montrerPhrase(); };
-  speechSynthesis.speak(u);
+  son.currentTime = 0;
+  son.play().catch(e => { if (e.name !== 'AbortError') montrerPhrase(); }); // lecture impossible : la phrase s'affiche
 }
-voixDispo(); // lance le chargement des voix
 
 function choisirQuiz(cle) {
   quiz = QUIZ[cle];
@@ -92,6 +83,7 @@ function afficherQuestion() {
   taire();
   for (const s of document.querySelectorAll('.cell')) s.toggleAttribute('hidden', s.id !== (q.schema || quiz.schema)); // chaque question a son image
   $('ecoute').hidden = !q.dire;
+  if (q.son && !mesure && son.getAttribute('src') !== q.son) son.src = q.son;
   $('phrase').textContent = q.dire || '';
   $('phrase').hidden = true;
   $('lire').hidden = false;
@@ -192,6 +184,7 @@ function fixerHauteur() {
   if (repondu || position || !$('demo-final').hidden) { scene.style.minHeight = '0px'; return; } // partie en cours : hauteur libre
   scene.style.minHeight = '0px';
   let max = 0;
+  mesure = true;
   const cleActive = Object.keys(QUIZ).find(cle => QUIZ[cle] === quiz);
   for (const cle of Object.keys(QUIZ)) { // hauteur commune : changer de quiz ne bouge pas la page
     choisirQuiz(cle);
@@ -213,6 +206,7 @@ function fixerHauteur() {
     }
   }
   choisirQuiz(cleActive);
+  mesure = false;
   dernierTitre = '';
   dejaVues.forEach(i => reussies.add(i));
   ({ serie, position } = etat);

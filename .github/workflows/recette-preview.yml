@@ -95,7 +95,7 @@ jobs:
                   for (const [i, r] of reponses.entries()) {
                     schemas.push(await page.locator('.cell:visible').getAttribute('id'));
                     ecoutes.push(await page.locator('#ecouter').isVisible());
-                    if (ecoutes[i]) { await step(() => page.locator('#ecouter').click()); await step(async () => { if (await page.locator('#lire').isVisible()) await page.locator('#lire').click(); }); }
+                    if (ecoutes[i]) { await step(() => page.locator('#ecouter').click()); await page.waitForFunction(() => son.currentTime > .1 && son.duration > 1.5 && !son.error, null, { timeout: 5000 }); await step(async () => { if (await page.locator('#lire').isVisible()) await page.locator('#lire').click(); }); }
                     await step(() => i ? choice(r).click() : zone(r).click());
                     await step(next);
                   }

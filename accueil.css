@@ -67,6 +67,7 @@ h1 em { color:var(--red); font-style:normal; }
 .demo-choix button[aria-pressed=true] { background:var(--red); border-color:var(--red); color:white; }
 .ecoute { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .ecoute button { padding-inline:clamp(8px,2.8vw,14px); white-space:nowrap; }
+.ecoute button.joue { background:#e8f7ed; border-color:var(--green); color:var(--green); }
 .ecoute p { margin:0; flex:1 1 130px; font-weight:650; font-size:.92rem; }
 .cell [role=button] { cursor:pointer; outline:none; }
 .cell [role=button]:hover>:first-child { filter:brightness(.95); }
