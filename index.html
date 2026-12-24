@@ -27,18 +27,35 @@
 <div class="hero-note"><img src="assets/lecteurs.webp" alt="" width="44" height="44"><p class="note">Un compte Google pour le parent. Aucun compte nécessaire pour l’enfant.</p></div>
 </div>
 <div class="visual">
-<article class="demo" id="demo" aria-label="Quiz d’exemple : la cellule animale">
-<div class="demo-top"><span id="demo-step">Exemple interactif</span><span>Sciences · La cellule</span></div>
+<article class="demo" id="demo" aria-label="Quiz d’exemple">
+<div class="demo-choix" id="demo-choix" role="group" aria-label="Choisir un quiz d’exemple"><button type="button" data-quiz="cellule" aria-pressed="true">Sciences</button><button type="button" data-quiz="anglais" aria-pressed="false">Anglais</button><button type="button" data-quiz="france" aria-pressed="false">Géographie</button></div>
+<div class="demo-top"><span id="demo-step">Exemple interactif</span><span id="demo-sujet">Sciences · La cellule</span></div>
 <div class="demo-stage" id="demo-stage">
 <div class="demo-play" id="demo-play">
 <div class="demo-bar" aria-hidden="true"><span id="demo-bar"></span></div>
 <h2 id="demo-titre" tabindex="-1">Touche le noyau de la cellule.</h2>
+<div class="ecoute" id="ecoute" hidden><button type="button" id="ecouter"><span aria-hidden="true">🔊</span> Écouter</button><button type="button" id="lire">Lire la phrase</button><p id="phrase" lang="en" hidden></p></div>
 <svg class="cell" id="cell" viewBox="0 0 300 200" role="group" aria-label="Schéma d’une cellule animale" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#f6f1e7"/>
 <g data-zone="membrane" aria-label="Contour de la cellule"><ellipse cx="150" cy="100" rx="125" ry="88" fill="#e8a0a8" stroke="#a03a4a" stroke-width="5"/></g>
 <g data-zone="cytoplasme" aria-label="Intérieur rose clair"><ellipse cx="150" cy="100" rx="114" ry="77" fill="#fbe3dc"/></g>
 <g data-zone="noyau" aria-label="Grande zone ronde violette"><circle cx="140" cy="95" r="34" fill="#9aa7e0" stroke="#4a5aa8" stroke-width="3"/><circle cx="140" cy="95" r="10" fill="#4a5aa8" stroke="none"/></g>
 <g data-zone="mitochondrie" aria-label="Petites formes ovales orange"><ellipse cx="215" cy="130" rx="24" ry="12" fill="#f0a45a" stroke="#b5651d" stroke-width="3" transform="rotate(-25 215 130)"/><ellipse cx="80" cy="140" rx="20" ry="10" fill="#f0a45a" stroke="#b5651d" stroke-width="3" transform="rotate(20 80 140)"/><ellipse cx="200" cy="60" rx="18" ry="9" fill="#f0a45a" stroke="#b5651d" stroke-width="3" transform="rotate(10 200 60)"/></g>
 </svg>
+<svg class="cell" id="schema-anglais" viewBox="0 0 300 200" role="group" aria-label="Trois dessins : une table et un ballon rouge" xmlns="http://www.w3.org/2000/svg" hidden><rect width="300" height="200" fill="#f8faf7"/>
+<g data-zone="on" aria-label="Dessin A : le ballon est posé sur la table"><rect x="7" y="6" width="90" height="188" rx="10" fill="#e5f1f2" stroke="#c9c2b4" stroke-width="1.5"/><g><rect x="29" y="105" width="6" height="42" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="69" y="105" width="6" height="42" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="25" y="88" width="54" height="20" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><circle cx="52" cy="71" r="17" fill="#cf5541" stroke="#263e49" stroke-width="2"/><text x="52" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#263e49" stroke="none">A</text></g></g>
+<g data-zone="under" aria-label="Dessin B : le ballon est sous la table"><rect x="105" y="6" width="90" height="188" rx="10" fill="#ffefd5" stroke="#c9c2b4" stroke-width="1.5"/><g><circle cx="150" cy="130" r="14" fill="#cf5541" stroke="#263e49" stroke-width="2"/><rect x="127" y="105" width="6" height="42" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="167" y="105" width="6" height="42" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="123" y="88" width="54" height="20" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><text x="150" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#263e49" stroke="none">B</text></g></g>
+<g data-zone="behind" aria-label="Dessin C : le ballon est caché en partie derrière la table"><rect x="203" y="6" width="90" height="188" rx="10" fill="#e7f0df" stroke="#c9c2b4" stroke-width="1.5"/><g><circle cx="248" cy="98" r="26" fill="#cf5541" stroke="#263e49" stroke-width="2"/><rect x="225" y="105" width="6" height="42" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="265" y="105" width="6" height="42" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="221" y="88" width="54" height="20" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><text x="248" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#263e49" stroke="none">C</text></g></g>
+</svg>
+<svg class="cell" id="schema-france" viewBox="0 0 1000 937" role="group" aria-label="Carte de France avec quatre points" xmlns="http://www.w3.org/2000/svg" hidden><image data-href="assets/france-regions.webp" width="1000" height="937"/>
+<g data-zone="bretagne" aria-label="Point A : à la pointe de la Bretagne"><circle cx="75" cy="330" r="60" fill="#fff" stroke="#b3001b" stroke-width="10"/><g><circle cx="75" cy="330" r="108" fill="transparent" stroke="none"/><text x="75" y="355" text-anchor="middle" font-size="72" font-weight="700" fill="#263e49" stroke="none">A</text></g></g>
+<g data-zone="nord" aria-label="Point B : sur la côte de la Manche, au nord"><circle cx="395" cy="105" r="60" fill="#fff" stroke="#b3001b" stroke-width="10"/><g><circle cx="395" cy="105" r="108" fill="transparent" stroke="none"/><text x="395" y="130" text-anchor="middle" font-size="72" font-weight="700" fill="#263e49" stroke="none">B</text></g></g>
+<g data-zone="bidassoa" aria-label="Point C : au sud-ouest, entre la France et l’Espagne"><circle cx="186" cy="746" r="60" fill="#fff" stroke="#b3001b" stroke-width="10"/><g><circle cx="186" cy="746" r="108" fill="transparent" stroke="none"/><text x="186" y="771" text-anchor="middle" font-size="72" font-weight="700" fill="#263e49" stroke="none">C</text></g></g>
+<g data-zone="corse" aria-label="Point D : près de la Corse, en Méditerranée"><circle cx="870" cy="830" r="60" fill="#fff" stroke="#b3001b" stroke-width="10"/><g><circle cx="870" cy="830" r="108" fill="transparent" stroke="none"/><text x="870" y="855" text-anchor="middle" font-size="72" font-weight="700" fill="#263e49" stroke="none">D</text></g></g>
+</svg>
+<svg class="cell" id="schema-derriere" viewBox="0 0 300 200" role="img" aria-label="Un ballon rouge, caché en partie par une table placée devant lui" xmlns="http://www.w3.org/2000/svg" hidden><rect width="300" height="200" fill="#f6f1e7"/><circle cx="150" cy="95" r="40" fill="#cf5541" stroke="#263e49" stroke-width="2"/><rect x="112" y="105" width="10" height="75" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="178" y="105" width="10" height="75" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="100" y="80" width="100" height="30" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/></svg>
+<svg class="cell" id="schema-ballon" viewBox="0 0 300 200" role="img" aria-label="Un ballon rouge posé sur une table" xmlns="http://www.w3.org/2000/svg" hidden><rect width="300" height="200" fill="#f6f1e7"/><circle cx="150" cy="50" r="29" fill="#cf5541" stroke="#263e49" stroke-width="2"/><rect x="112" y="105" width="10" height="75" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="178" y="105" width="10" height="75" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/><rect x="100" y="80" width="100" height="30" rx="1" fill="#935f43" stroke="#263e49" stroke-width="2"/></svg>
+<svg class="cell carte" id="schema-guyane" viewBox="0 0 300 200" role="img" aria-label="Carte du nord de l’Amérique du Sud : la Guyane, française, et sa frontière sud et est en rouge" xmlns="http://www.w3.org/2000/svg" hidden><image data-href="assets/carte-guyane.svg" width="300" height="200"/></svg>
+<svg class="cell carte" id="schema-monde" viewBox="0 0 360 160" role="img" aria-label="Planisphère découpé en fuseaux : treize points français répartis sur tous les océans, et la Russie en violet" xmlns="http://www.w3.org/2000/svg" hidden><image data-href="assets/carte-france-monde.svg" width="360" height="160"/></svg>
 <div class="answers" id="answers" role="group" aria-labelledby="demo-titre" hidden></div>
 <div class="demo-result" id="demo-result" hidden><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
 <button type="button" id="next" class="btn demo-next" hidden>Question suivante</button></div>
@@ -52,7 +69,7 @@
 <div class="final-actions"><button type="button" id="replay" class="btn"></button><button type="button" id="restart" class="retry">Tout recommencer</button></div>
 </div>
 </div>
-<p class="note">Un quiz d’exemple tel qu’un collégien le voit, sans compte ni données enregistrées.</p>
+<p class="note">Des quiz d’exemple tels qu’un collégien les voit, sans compte ni données enregistrées.</p>
 </article>
 </div>
 </section>
